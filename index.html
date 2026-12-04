@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profa. Kelyane Abreu</title>
+<meta name="description" content="Notas de aula, slides e listas de exercícios de Geometria Analítica e Cálculo II – Profa. Kelyane Barboza de Abreu (UFERSA).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, academic: calm, exact, generous with air
+   IDEA the material itself: white printed sheets of the notes laid on the course's colour, like her LaTeX boxes
+   PICTURE her own TikZ figures (cônicas, superfícies, sólidos) on white sheets in the first screen
+   COLOUR her notes' palette: azul #005493 leads, verde #008060 supports, laranja #d66e00 accent, vinho #961e3c for reviews
+   TYPE Spectral 600 for titles (book-like) + Inter for text
+   LAYOUT band with title and sheets side by side on laptop; on phone title, sheets, then content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#14202b,#e8eef4);--mut:light-dark(#4f5d6a,#a9b6c2);--line:light-dark(#dbe2e8,#26343f);--soft:light-dark(#f1f5f8,#14212c);--azul:#005493;--verde:#008060;--laranja:#d66e00;--vinho:#961e3c;--band:light-dark(#005493,#0a3a63);--link:light-dark(#005493,#7fb6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+a{color:var(--link)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.15)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.top .home{color:#fff;text-decoration:none;font:600 18px/1.2 Spectral,Georgia,serif;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:4px}
+.top nav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
+.top nav a:hover,.top nav a[aria-current=page]{background:rgba(255,255,255,.16)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="home" href="#">Profa. Kelyane Abreu</a>
+  <nav id="mainnav">
+    <a href="#geometria-analitica" data-r="geometria-analitica">Geometria Analítica</a>
+    <a href="#calculo-2" data-r="calculo-2">Cálculo II</a>
+    <a href="#sobre" data-r="sobre">Sobre</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--band);color:#fff;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(30px,4vw,56px)}
+.hero .wrap{display:block}
+.hero h1{font-size:clamp(28px,3.2vw,38px)}
+.hero p{font-size:17px;max-width:34em;color:#e3eef8;margin:18px 0 0}
+.hero .who{font-size:16px;color:#cfe2f3;margin-top:12px}
+.sheets{position:relative;height:clamp(260px,32vw,400px)}
+.sheet{position:absolute;background:#fff;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -14px rgba(0,0,0,.55);padding:18px;display:flex;align-items:center;justify-content:center}
+.sheet img{width:100%;height:100%;object-fit:contain}
+.s1{left:0;top:4%;width:62%;height:78%;transform:rotate(-2.5deg)}
+.s2{right:0;bottom:0;width:52%;height:72%;transform:rotate(2deg)}
+.sheet small{position:absolute;left:14px;bottom:8px;font-size:12px;color:#5b6772}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.sheets{height:300px}}
+</style>
+<main id="view-home" class="view">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Profa. Kelyane Barboza de Abreu</h1>
+    <p>Notas de aula, slides e listas de exercícios com respostas das disciplinas que ministro na UFERSA. Tudo em PDF, para estudar em casa ou projetar em sala.</p>
+    <p class="who">Departamento de Ciências e Tecnologia, Caraúbas</p>
+  </div>
+</div></section>
+
+<style>
+.courses .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.course{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:22px;border:1px solid var(--line);border-radius:8px;border-top:5px solid var(--c)}
+.course img{border:1px solid var(--line);border-radius:3px;background:#fff}
+.course h2{font-size:30px;color:var(--ink)}
+.course p{margin:8px 0 14px;color:var(--mut)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px;padding:0;list-style:none;font-size:15px}
+.nums b{font-size:20px;font-family:Spectral,Georgia,serif;color:var(--c2,var(--ink))}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--link);border:1.5px solid currentColor}
+.courses h2.sec{font-size:32px;margin-bottom:22px}
+.later{margin-top:22px;color:var(--mut);font-size:15px}
+@media(max-width:860px){.courses .wrap{grid-template-columns:1fr}}
+@media(max-width:460px){.course{grid-template-columns:1fr}.course img{width:110px}}
+</style>
+<section class="courses band"><div class="wrap" id="courseCards"></div>
+<div class="wrap"><p class="later">Outras disciplinas serão incluídas aos poucos.</p></div></section>
+</main>
+
+<style>
+.chero{color:#fff;background:var(--cbg);padding-top:clamp(26px,4vw,56px);padding-bottom:clamp(30px,4vw,60px)}
+.chero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.chero h1{font-size:clamp(36px,5vw,54px)}
+.chero p{color:rgba(255,255,255,.9);max-width:36em;margin:14px 0 20px;font-size:17px}
+.chero .nums{color:#fff}.chero .nums b{color:#fff}
+.chero .btn{background:#fff;color:var(--cbgsolid)}
+.chero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.chero .sheet{position:relative;height:clamp(240px,28vw,340px);transform:rotate(1.5deg)}
+.subnav{position:sticky;top:61px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.subnav .wrap{display:flex;gap:4px;overflow-x:auto}
+.subnav a{flex:none;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;border-bottom:3px solid transparent}
+.subnav a:hover{border-color:var(--c)}
+@media(max-width:760px){.chero .wrap{grid-template-columns:1fr}.subnav{top:105px}}
+</style>
+<main id="view-course" class="view" hidden></main>
+
+<style>
+.notas .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.notas img{border:1px solid var(--line);border-radius:3px;background:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
+h2.sec{font-size:clamp(28px,3vw,36px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:46em}
+.toc{list-style:none;margin:0 0 20px;padding:0;columns:2 240px;column-gap:32px}
+.toc li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.toc span:first-child{color:var(--c);font-weight:600;width:1.4em}
+.toc .pg{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.notas .wrap{grid-template-columns:1fr}.notas img{width:150px}}
+</style>
+
+<style>
+.filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 22px}
+.filter input{font:16px Inter,system-ui,sans-serif;padding:10px 14px;min-height:44px;width:min(100%,380px);border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.filter input:focus{outline:2px solid var(--c);outline-offset:1px}
+.filter small{color:var(--mut);font-size:14px}
+.unit{margin:0 0 26px}
+.unit h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--c);margin-bottom:2px;display:flex;gap:12px;align-items:baseline}
+.unit h3 small{font:500 14px Inter,system-ui,sans-serif;color:var(--mut)}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.row .n{font:600 20px/1 Spectral,Georgia,serif;color:var(--c);text-align:center}
+.row .t{font-weight:600}
+.row .s{color:var(--mut);font-size:14px}
+.row .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:6px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.chip:hover{border-color:var(--c);color:var(--c)}
+.chip.pri{background:var(--c);border-color:var(--c);color:#fff}
+.chip.pri:hover{filter:brightness(1.12);color:#fff}
+.chip i{font-style:normal;opacity:.75;font-weight:400}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--mut);margin-left:6px;white-space:nowrap}
+.tag.own{background:color-mix(in srgb,var(--verde) 16%,transparent);color:light-dark(#00664c,#6fd3b3)}
+.empty{color:var(--mut);padding:14px 0}
+.alt{background:var(--soft)}
+@media(max-width:600px){.row{grid-template-columns:2.4em minmax(0,1fr)}.row .acts{grid-column:2;justify-content:flex-start}}
+</style>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.about ul{padding-left:1.1em;margin:10px 0}
+.about li{margin:4px 0}
+.box{border:1px solid var(--line);border-left:5px solid var(--c,var(--azul));border-radius:6px;padding:18px 20px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box p{margin:8px 0}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+footer{background:var(--band);color:#dbe8f4;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer a{color:#fff}
+footer p{margin:4px 0}
+</style>
+<main id="view-sobre" class="view" hidden>
+<section class="band about" style="--c:var(--azul)"><div class="wrap">
+  <div>
+    <h1 style="font-size:clamp(34px,4.5vw,50px);margin-bottom:16px">Sobre a professora</h1>
+    <p><b>Kelyane Barboza de Abreu</b> é professora da Universidade Federal Rural do Semi-Árido (UFERSA), no Departamento de Ciências e Tecnologia, campus Caraúbas.</p>
+    <ul>
+      <li>Licenciada e mestre em Matemática Pura (UFPB)</li>
+      <li>Doutora em Matemática Pura (UFF)</li>
+      <li>Coordenadora do Curso Interdisciplinar em Ciência e Tecnologia</li>
+      <li>Professora do PROFMAT da UFERSA</li>
+      <li>Professora formadora do NEAD</li>
+    </ul>
+    <p>Contato: <a href="mailto:kelyane.abreu@ufersa.edu.br">kelyane.abreu@ufersa.edu.br</a></p>
+  </div>
+  <div class="box">
+    <h3>Como usar este material</h3>
+    <p>As <b>notas de aula</b> trazem a teoria completa, exemplos resolvidos e exercícios com respostas no fim de cada capítulo.</p>
+    <p>Os <b>slides</b> seguem as notas, aula por aula, e terminam com um resumo e indicações de estudo.</p>
+    <p>As <b>listas</b> indicam a que aulas se referem e trazem as respostas na última página.</p>
+    <p>As figuras foram desenhadas pela autora em TikZ, e muitas caixas têm um QR code para experimentar no GeoGebra.</p>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><p><b>Profa. Kelyane Barboza de Abreu</b></p><p>UFERSA – Departamento de Ciências e Tecnologia, Caraúbas</p><p><a href="mailto:kelyane.abreu@ufersa.edu.br">kelyane.abreu@ufersa.edu.br</a></p></div>
+  <div style="max-width:30em"><p>Notas, slides e listas próprias sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR">CC BY-NC-SA 4.0</a>: pode copiar e adaptar, citando a autora, sem fins comerciais e com a mesma licença.</p></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={
+ 'geometria-analitica':{
+  nome:'Geometria Analítica',cor:'#005493',bg:'light-dark(#005493,#0a3a63)',solid:'#005493',fig:'img/ga_ffig66.svg',figcap:'Hiperboloide de uma folha (Cap. 7)',capa:'img/capa_ga.jpg',
+  desc:'Vetores, produtos entre vetores, retas, planos, distâncias, cônicas e superfícies quádricas.',
+  notas:{arq:'geometria-analitica/notas-geometria-analitica.pdf',pag:136},
+  caps:[['Vetores',6],['Produto entre vetores',31],['A reta',48],['O plano',68],['Distâncias',85],['Cônicas',91],['Superfícies quádricas',120]],
+  unidades:[['Apresentação',[0]],['Vetores',[1,2,3,4,5,6]],['Produto entre vetores',[7,8,9]],['A reta',[10,11,12,13]],['O plano',[14,15,16]],['Distâncias',[17]],['Cônicas',[18,19,20,21,22,23,'rot']],['Superfícies quádricas',[24,25]]],
+  aulas:[[0,'Apresentação da disciplina','Programa, avaliação e bibliografia',18,'aula00-apresentacao'],[1,'Vetores','Tratamento geométrico – conceitos básicos',53],[2,'Adição e subtração de vetores','Tratamento geométrico – operações',39],[3,'Multiplicação por escalar e ângulo entre vetores','Tratamento geométrico',36],[4,'Vetores no plano','Tratamento algébrico',41],[5,'Ponto médio, paralelismo e módulo','Vetores no plano',32],[6,'Vetores no espaço','Tratamento algébrico',33],[7,'Produto escalar','Produto entre vetores',41],[8,'Produto vetorial','Produto entre vetores',32],[9,'Produto misto','Produto entre vetores',29],[10,'Equação vetorial e equações paramétricas da reta','A reta',27],[11,'Equações simétricas e reduzidas da reta','A reta',21],[12,'Retas paralelas aos planos e eixos coordenados; ângulo entre retas','A reta',33],[13,'Posições relativas de duas retas','A reta',30],[14,'Equação geral do plano','O plano',31],[15,'Casos particulares e equações paramétricas do plano','O plano',33],[16,'Ângulos e interseções','O plano',34],[17,'Distâncias','Ponto, reta e plano',33],[18,'Introdução às cônicas e a parábola','Cônicas',33],[19,'Parábola e translação de eixos','Cônicas',25],[20,'A elipse','Cônicas',24],[21,'Elipse e translação de eixos','Cônicas',25],[22,'A hipérbole','Cônicas',29],[23,'Hipérbole e translação de eixos','Cônicas',26],[24,'Superfícies quádricas, de revolução e elipsoides','Superfícies quádricas',34],[25,'Hiperboloides, paraboloides, superfícies cônicas e cilíndricas','Superfícies quádricas',53],['rot','Tópico complementar: rotação de eixos','Cônicas',19,'complementar-rotacao']],
+  listas:[[1,'Vetores – tratamento geométrico','Aulas 1 a 3',[1,2,3]],[2,'Vetores no plano – tratamento algébrico','Aulas 4 e 5',[4,5]],[3,'Vetores no espaço – tratamento algébrico','Aula 6',[6]],[4,'Produto escalar','Aula 7',[7]],[5,'Produto vetorial e produto misto','Aulas 8 e 9',[8,9]],[6,'Retas – equações','Aulas 10 e 11',[10,11]],[7,'Retas – casos particulares, ângulos e posições relativas','Aulas 12 e 13',[12,13]],[8,'Planos – equações e ângulos','Aulas 14 a 16',[14,15,16]],[9,'Planos – interseções e outras situações','Aulas 15 e 16',[15,16]],[10,'Distâncias','Aula 17',[17]],[11,'Parábola','Aulas 18 e 19',[18,19]],[12,'Elipse','Aulas 20 e 21',[20,21]],[13,'Hipérbole','Aulas 22 e 23',[22,23]],[14,'Cônicas – revisão','Aulas 18 a 23',[18,19,20,21,22,23]],[15,'Superfícies quádricas','Aulas 24 e 25',[24,25]]],
+  propria:n=>n===15,
+  ref:'STEINBRUCH, Alfredo; WINTERLE, Paulo. <i>Geometria Analítica</i>. 2. ed. São Paulo: Pearson Makron Books, 1987.',
+  fontes:'A sequência dos conteúdos segue o livro de Steinbruch e Winterle, recomendado como leitura complementar. Nas notas e nos slides, os exemplos, os exercícios e as figuras foram elaborados pela autora. A Lista 15 também é própria. As Listas 1 a 14 reúnem problemas selecionados e adaptados do livro e por isso não estão sob a licença Creative Commons.'
+ },
+ 'calculo-2':{
+  nome:'Cálculo II',cor:'#008060',bg:'light-dark(#006b50,#073f31)',solid:'#006b50',fig:'img/c2_solido-disco.svg',figcap:'Sólido de revolução pelo método dos discos (Cap. 4)',capa:'img/capa_c2.jpg',
+  desc:'A integral definida, métodos de integração, integrais impróprias e aplicações: áreas, volumes, comprimento de arco e superfícies de revolução.',
+  notas:{arq:'calculo-2/notas-calculo-2.pdf',pag:51},
+  caps:[['A integral definida',null],['Métodos de integração',null],['Integrais impróprias',null],['Aplicações da integral',null]],
+  unidades:[['Apresentação',[0]],['A integral definida',[1,2]],['Métodos de integração',[3,4,5,6,7,8,9]],['Integrais impróprias',[10,11]],['Aplicações da integral',[12,13,14,15,16]]],
+  aulas:[[0,'Apresentação da disciplina','Programa, avaliação e bibliografia',22,'aula00-apresentacao'],[1,'O problema da área e a integral definida','',36],[2,'O Teorema Fundamental do Cálculo','',37],[3,'A regra da substituição','',26],[4,'Integração por partes','',26],[5,'Integrais trigonométricas: senos e cossenos','',21],[6,'Integrais trigonométricas: tangentes e secantes','',17],[7,'Substituição trigonométrica','',25],[8,'Frações parciais: fatores lineares','',26],[9,'Frações parciais: fatores quadráticos','',18],[10,'Integrais impróprias: intervalos infinitos','',20],[11,'Integrais impróprias: integrandos descontínuos','',19],[12,'Áreas entre curvas','',21],[13,'Volumes: fatias, discos e arruelas','',27],[14,'Volumes por cascas cilíndricas','',19],[15,'Comprimento de arco','',21],[16,'Área de superfícies de revolução','',16]],
+  listas:[[0,'Somas de Riemann e a integral definida','Aula 1',[1]],[1,'Teorema Fundamental do Cálculo','Aula 2',[2]],[2,'Substituição e integração por partes','Aulas 3 e 4',[3,4]],[3,'Integrais trigonométricas','Aulas 5 e 6',[5,6]],[4,'Substituição trigonométrica','Aula 7',[7]],[5,'Frações parciais: fatores lineares','Aula 8',[8]],[6,'Frações parciais: fatores quadráticos','Aula 9',[9]],[7,'Integrais impróprias','Aulas 10 e 11',[10,11]],[8,'Áreas entre curvas','Aula 12',[12]],[9,'Volumes: discos e arruelas','Aula 13',[13]],[10,'Volumes por cascas cilíndricas','Aula 14',[14]],[11,'Comprimento de arco','Aula 15',[15]],[12,'Área de superfícies de revolução','Aula 16',[16]]],
+  propria:()=>true,
+  ref:'STEWART, James. <i>Cálculo</i>, v. 1. 7. ed. São Paulo: Cengage Learning, 2013.<br>FLEMMING, Diva M.; GONÇALVES, Mirian B. <i>Cálculo A</i>. 6. ed. São Paulo: Pearson, 2006.',
+  fontes:'A sequência dos conteúdos segue Stewart e também se apoia em Flemming e Gonçalves. Os textos, as figuras (todas desenhadas em TikZ), os exemplos e os exercícios das notas, dos slides e das listas foram elaborados pela autora, exceto algumas deduções clássicas, indicadas no texto com a seção correspondente do livro.'
+ }
+};
+const pad=n=>String(n).padStart(2,'0');
+const aulaArq=a=>a[4]||('aula'+pad(a[0]));
+const aulaLbl=n=>n==='rot'?'+':n;
+
+/* cartões da página inicial */
+document.getElementById('courseCards').innerHTML='<h2 class="sec" style="grid-column:1/-1">Disciplinas</h2>'+Object.entries(C).map(([k,c])=>`
+ <article class="course" style="--c:${c.cor}">
+  <img src="${c.capa}" alt="Capa das notas de ${esc(c.nome)}" width="120">
+  <div><h2>${esc(c.nome)}</h2><p>${esc(c.desc)}</p>
+  <ul class="nums"><li><b>${c.notas.pag}</b> p. de notas</li><li><b>${c.aulas.length}</b> aulas em slides</li><li><b>${c.listas.length}</b> listas</li></ul>
+  <a class="btn" href="#${k}">Abrir a disciplina</a></div>
+ </article>`).join('');
+
+function course(k){
+ const c=C[k];
+ const byN=Object.fromEntries(c.aulas.map(a=>[a[0],a]));
+ const listaDe=n=>c.listas.filter(l=>l[3].includes(n));
+ const unidades=c.unidades.map(([nome,ns])=>`<div class="unit" data-unit><h3>${esc(nome)} <small>${ns.filter(n=>n!=='rot'&&n!==0).length?('Aula'+(ns.filter(n=>n!=='rot').length>1?'s ':' ')+ns.filter(n=>n!=='rot').join(', ').replace(/, (\d+)$/,' e $1')):''}</small></h3>${ns.map(n=>{const a=byN[n];
+   const ls=listaDe(n).map(l=>`<a class="chip" href="${k}/listas/lista${pad(l[0])}.pdf" target="_blank" rel="noopener">Lista ${l[0]}</a>`).join('');
+   return `<div class="row" data-q="${esc((a[1]+' '+a[2]+' aula '+a[0]).toLowerCase())}"><div class="n">${aulaLbl(a[0])}</div><div><div class="t">${esc(a[1])}</div>${a[2]?`<div class="s">${esc(a[2])}</div>`:''}</div><div class="acts"><a class="chip pri" href="${k}/aulas/${aulaArq(a)}.pdf" target="_blank" rel="noopener">Slides <i>${a[3]} p.</i></a>${ls}</div></div>`}).join('')}</div>`).join('');
+ const listas=c.listas.map(l=>`<div class="row" data-q="${esc((l[1]+' lista '+l[0]+' '+l[2]).toLowerCase())}"><div class="n">${l[0]}</div><div><div class="t">${esc(l[1])}${c.propria(l[0])?'':'<span class="tag">adaptada do livro</span>'}</div><div class="s">${esc(l[2])} · respostas no final</div></div><div class="acts"><a class="chip pri" href="${k}/listas/lista${pad(l[0])}.pdf" target="_blank" rel="noopener">Lista ${l[0]} <i>PDF</i></a></div></div>`).join('');
+ const caps=c.caps.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p[0])}</span>${p[1]?`<span class="pg">p. ${p[1]}</span>`:''}</li>`).join('');
+ return `
+ <section class="chero band" style="--cbg:${c.bg};--cbgsolid:${c.solid}"><div class="wrap">
+  <div><h1>${esc(c.nome)}</h1><p>${esc(c.desc)}</p>
+   <ul class="nums"><li><b>${c.notas.pag}</b> p. de notas</li><li><b>${c.aulas.length}</b> aulas em slides</li><li><b>${c.listas.length}</b> listas com respostas</li></ul>
+   <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="${c.notas.arq}" target="_blank" rel="noopener">Notas de aula (PDF)</a><a class="btn ghost" href="#${k}-aulas" data-jump="aulas">Aulas e listas</a></div></div>
+  <figure class="sheet" style="margin:0"><img src="${c.fig}" alt="${esc(c.figcap)}"><small>${esc(c.figcap)}</small></figure>
+ </div></section>
+ <nav class="subnav" style="--c:${c.cor}"><div class="wrap"><a href="#${k}" data-jump="notas">Notas de aula</a><a href="#${k}" data-jump="aulas">Aulas</a><a href="#${k}" data-jump="listas">Listas</a><a href="#${k}" data-jump="fontes">Fontes e licença</a></div></nav>
+ <div style="--c:${c.cor}">
+ <section class="band notas" id="sec-notas"><div class="wrap">
+  <img src="${c.capa}" alt="Capa das notas de aula" width="200">
+  <div><h2 class="sec">Notas de aula</h2><p class="lead">O texto completo da disciplina em um só PDF de ${c.notas.pag} páginas, com definições, exemplos resolvidos, exercícios com respostas e um resumo ao fim de cada aula.</p>
+  <ul class="toc">${caps}</ul>
+  <a class="btn" style="--c:${c.cor}" href="${c.notas.arq}" target="_blank" rel="noopener">Abrir as notas (${c.notas.pag} p.)</a></div>
+ </div></section>
+ <section class="band alt" id="sec-aulas"><div class="wrap">
+  <h2 class="sec">Aulas</h2><p class="lead">Slides de cada aula, na ordem do curso. Ao lado de cada aula, a lista de exercícios correspondente.</p>
+  <div class="filter"><input id="q" type="search" placeholder="Buscar aula ou lista (ex.: elipse, substituição)" aria-label="Buscar aula ou lista"><small id="qn"></small></div>
+  <div id="units">${unidades}</div><p class="empty" id="none" hidden>Nenhuma aula ou lista encontrada.</p>
+ </div></section>
+ <section class="band" id="sec-listas"><div class="wrap">
+  <h2 class="sec">Listas de exercícios</h2><p class="lead">Cada lista indica as aulas a que se refere e traz as respostas na última página.</p>
+  <div id="lists">${listas}</div>
+ </div></section>
+ <section class="band about alt" id="sec-fontes"><div class="wrap">
+  <div class="box" style="--c:${c.cor}"><h3>Fontes</h3><p>${esc(c.fontes)}</p><p style="font-size:15px">${c.ref}</p></div>
+  <div class="box" style="--c:${c.cor}"><h3>Licença</h3><p>© 2026 Kelyane Barboza de Abreu. O material próprio está sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR">Creative Commons BY-NC-SA 4.0</a>.</p><p>Você pode copiar, distribuir e adaptar, desde que cite a autora, não use para fins comerciais e distribua as adaptações sob a mesma licença.</p></div>
+ </div></section>
+ </div>`;
+}
+
+const views=['home','course','sobre'];
+function show(){
+ const h=location.hash.slice(1);
+ const base=h.replace(/-(aulas|listas|notas|fontes)$/,'');
+ let v='home';
+ if(C[base]){v='course';const el=document.getElementById('view-course');if(el.dataset.k!==base){el.innerHTML=course(base);el.dataset.k=base;bind();}document.title=C[base].nome+' – Profa. Kelyane';}
+ else if(h==='sobre'){v='sobre';document.title='Sobre – Profa. Kelyane';}
+ else document.title='Profa. Kelyane Abreu';
+ for(const x of views)document.getElementById('view-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('#mainnav a'))a.toggleAttribute('aria-current',a.dataset.r===(v==='course'?base:h));
+ const m=h.match(/-(aulas|listas|notas|fontes)$/);
+ if(m){const t=document.getElementById('sec-'+m[1]);if(t)t.scrollIntoView();}else window.scrollTo(0,0);
+}
+function bind(){
+ const el=document.getElementById('view-course');
+ for(const a of el.querySelectorAll('[data-jump]'))a.addEventListener('click',e=>{e.preventDefault();document.getElementById('sec-'+a.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+ const q=el.querySelector('#q'),qn=el.querySelector('#qn');
+ q.addEventListener('input',()=>{
+  const t=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let n=0;
+  for(const u of el.querySelectorAll('[data-unit]')){let vis=0;for(const r of u.querySelectorAll('.row')){const ok=!t||r.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t);r.hidden=!ok;vis+=ok;}u.hidden=!vis;n+=vis;}
+  for(const r of el.querySelectorAll('#lists .row')){const ok=!t||r.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t);r.hidden=!ok;}
+  el.querySelector('#none').hidden=n>0;qn.textContent=t?`${n} aula${n===1?'':'s'}`:'';
+ });
+}
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
