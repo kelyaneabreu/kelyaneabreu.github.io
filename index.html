@@ -37,12 +37,23 @@ img{max-width:100%;display:block}
 .top nav{display:flex;flex-wrap:wrap;gap:4px}
 .top nav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
 .top nav a:hover,.top nav a[aria-current=page]{background:rgba(255,255,255,.16)}
+.dd{position:relative}
+.dd button{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;padding:8px 12px;border-radius:6px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dd button:hover,.dd button[aria-expanded=true],.dd button.cur{background:rgba(255,255,255,.16)}
+.dd button:focus-visible,.top nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ddmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:250px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);padding:6px;z-index:10}
+.top .ddmenu a{display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);padding:10px 12px;border-radius:6px;min-height:44px;border-left:4px solid var(--c)}
+.top .ddmenu a:hover,.top .ddmenu a[aria-current=page]{background:var(--soft)}
+.ddmenu small{color:var(--mut);font-size:13px}
+@media(max-width:560px){.ddmenu{right:auto;left:0}}
 </style>
 <header class="top"><div class="wrap">
   <a class="home" href="#">Profa. Kelyane Abreu</a>
   <nav id="mainnav">
-    <a href="#calculo-2" data-r="calculo-2">Cálculo II</a>
-    <a href="#geometria-analitica" data-r="geometria-analitica">Geometria Analítica</a>
+    <div class="dd">
+      <button type="button" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">Disciplinas <span aria-hidden="true">▾</span></button>
+      <div class="ddmenu" id="ddMenu" hidden></div>
+    </div>
     <a href="#sobre" data-r="sobre">Sobre</a>
   </nav>
 </div></header>
@@ -232,6 +243,15 @@ document.getElementById('courseCards').innerHTML='<h2 class="sec" style="grid-co
   <a class="btn" href="#${k}">Abrir a disciplina</a></div>
  </article>`).join('');
 
+const sorted=Object.entries(C).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,'pt-BR'));
+const ddBtn=document.getElementById('ddBtn'),ddMenu=document.getElementById('ddMenu');
+ddMenu.innerHTML=sorted.map(([k,c])=>`<a href="#${k}" data-r="${k}" style="--c:${c.cor}">${esc(c.nome)}<small>${c.aulas.length} aulas · ${c.listas.length} listas</small></a>`).join('');
+const ddSet=o=>{ddMenu.hidden=!o;ddBtn.setAttribute('aria-expanded',o)};
+ddBtn.addEventListener('click',e=>{e.stopPropagation();ddSet(ddMenu.hidden)});
+ddMenu.addEventListener('click',()=>ddSet(false));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddMenu.hidden){ddSet(false);ddBtn.focus()}});
+
 function course(k){
  const c=C[k];
  const byN=Object.fromEntries(c.aulas.map(a=>[a[0],a]));
@@ -282,6 +302,7 @@ function show(){
  else document.title='Profa. Kelyane Abreu';
  for(const x of views)document.getElementById('view-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('#mainnav a'))a.toggleAttribute('aria-current',a.dataset.r===(v==='course'?base:h));
+ ddBtn.classList.toggle('cur',v==='course');
  const m=h.match(/-(aulas|listas|notas|fontes)$/);
  if(m){const t=document.getElementById('sec-'+m[1]);if(t)t.scrollIntoView();}else window.scrollTo(0,0);
 }
