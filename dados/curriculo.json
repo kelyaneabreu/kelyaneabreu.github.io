@@ -1,0 +1,742 @@
+{
+ "links": {
+  "lattes": "https://lattes.cnpq.br/9795105644885809",
+  "orcid": "https://orcid.org/0000-0001-7485-1762"
+ },
+ "resumo": "Professora Adjunta da UFERSA, campus Caraúbas, e coordenadora do curso Interdisciplinar em Ciência e Tecnologia. Docente do PROFMAT e professora formadora do NEaD (Licenciaturas em Matemática e em Computação). Em Matemática Pura, pesquisa Geometria Algébrica, com ênfase em variedades abelianas e mapas de Abel-Prym. Participa do PROEXT-PG (CAPES) e integra o PotiMat – Grupo Potiguar de Estudos e Pesquisa em Educação Matemática e Formação Docente.",
+ "formacao": [
+  {
+   "nivel": "Doutorado em Matemática",
+   "inst": "Universidade Federal Fluminense (UFF)",
+   "periodo": "2015–2019",
+   "titulo": "Generalized Abel-Prym maps",
+   "orientador": "Juliana Coelho",
+   "area": "Geometria Algébrica",
+   "bolsa": "CAPES",
+   "pdf": "formacao/tese-doutorado-abreu-2019.pdf",
+   "paginas": 48,
+   "data": "abril de 2019"
+  },
+  {
+   "nivel": "Mestrado em Matemática",
+   "inst": "Universidade Federal da Paraíba (UFPB)",
+   "periodo": "2012–2014",
+   "titulo": "Derivações localmente nilpotentes e os teoremas de Rentschler e Jung",
+   "orientador": "Cleto Brasileiro Miranda Neto",
+   "area": "Álgebra Comutativa",
+   "bolsa": "CAPES",
+   "pdf": "formacao/dissertacao-mestrado-abreu-2014.pdf",
+   "paginas": 45,
+   "data": "fevereiro de 2014"
+  },
+  {
+   "nivel": "Licenciatura em Matemática",
+   "inst": "Universidade Federal da Paraíba (UFPB)",
+   "periodo": "2008–2011",
+   "titulo": "O Movimento da Matemática Moderna: repercussão na abordagem no Brasil do conceito de função nos livros didáticos das décadas de 1950 a 1970",
+   "orientador": "Eduardo Gonçalves dos Santos",
+   "area": null,
+   "bolsa": null,
+   "pdf": "formacao/tcc-licenciatura-abreu-2011.pdf",
+   "paginas": 57
+  }
+ ],
+ "publicacoes": {
+  "artigos": [
+   {
+    "ano": 2025,
+    "autores": "ANDRADE, L. H. F.; OLIVEIRA, F. F.; ABREU, K. B.; MENEZES, D.",
+    "titulo": "Conhecimento especializado de professores que ensinam matemática no âmbito da adição de números naturais",
+    "veiculo": "Zetetiké (Unicamp)",
+    "det": "v. 33, e025014",
+    "doi": "10.20396/zet.v33i00.8683044",
+    "pdf": "publicacoes/andrade-oliveira-abreu-menezes-2025-zetetike.pdf"
+   },
+   {
+    "ano": 2025,
+    "autores": "SANTOS, E. G.; ABREU, K. B.",
+    "titulo": "A abordagem de funções em livros didáticos de matemática no período anterior ao Movimento da Matemática Moderna",
+    "veiculo": "Cadernos de História da Educação",
+    "det": "v. 24, e2025-16",
+    "pdf": "https://seer.ufu.br/index.php/che/article/download/78996/41596/369228",
+    "doi": "10.14393/che-v24-e2025-16"
+   },
+   {
+    "ano": 2023,
+    "autores": "ALVES, R. M. N.; ABREU, K. B.; SOARES, J. P.",
+    "titulo": "Simulações numéricas para aproximações de integrais",
+    "veiculo": "Brazilian Journal of Development",
+    "det": "v. 9, p. 6941–6962",
+    "doi": "10.34117/bjdv9n2-055",
+    "pdf": "publicacoes/alves-abreu-soares-2023-bjd.pdf"
+   },
+   {
+    "ano": 2020,
+    "autores": "COELHO, J.; ABREU, K.",
+    "titulo": "Abel-Prym Maps for Isotypical Components of Jacobians",
+    "veiculo": "Bulletin of the Brazilian Mathematical Society",
+    "det": "v. 52, p. 1–17",
+    "doi": "10.1007/s00574-020-00226-5",
+    "pdf": null
+   }
+  ],
+  "capitulos": [
+   {
+    "ano": 2026,
+    "autores": "MAIA, F. M.; ABREU, K. B.; MAIA, M. B.",
+    "titulo": "Um recorte teórico para a formação docente em pensamento algébrico e sentidos da igualdade: a experiência de uma oficina em Mossoró-RN",
+    "veiculo": "Formação de Professores, v. 4 (XI CONEDU)",
+    "det": "Editora Realize, p. 1026–1045",
+    "doi": "10.46943/XI.CONEDU.2025.GT01.048",
+    "pdf": "publicacoes/maia-abreu-maia-2026-conedu-pensamento-algebrico.pdf"
+   },
+   {
+    "ano": 2025,
+    "autores": "ABREU, K. B.; MENEZES, D.; MAIA, F. M.; MAIA, M. B.",
+    "titulo": "Extensão na pós-graduação: contribuições para a formação continuada de professores que ensinam matemática",
+    "veiculo": "Formação de Professores, v. 3 (X CONEDU)",
+    "det": "Editora Realize, p. 901–917",
+    "doi": "10.46943/X.CONEDU.2024.GT01.049",
+    "pdf": "publicacoes/abreu-et-al-2025-conedu-extensao-pos-graduacao.pdf"
+   }
+  ],
+  "resumos": [
+   {
+    "ano": 2023,
+    "autores": "ABREU, K. B.",
+    "titulo": "Um convite ao Teorema de Bézout",
+    "veiculo": "VII Encontro de Matemática Pura e Aplicada (EMPA), Campina Grande",
+    "det": "v. 3, p. 30"
+   },
+   {
+    "ano": 2022,
+    "autores": "ALVES, R.; ABREU, K. B.",
+    "titulo": "Simulações numéricas para aproximações de integrais",
+    "veiculo": "VI Encontro de Matemática Pura e Aplicada (EMPA), Campina Grande",
+    "det": "v. 2, p. 67"
+   }
+  ],
+  "apresentacoes": [
+   {
+    "ano": 2024,
+    "titulo": "Abel-Prym maps for isotypical components of Jacobians",
+    "com": "J. Coelho",
+    "evento": "LEGAL – Liberdade em Geometria Algébrica"
+   },
+   {
+    "ano": 2023,
+    "titulo": "Um convite ao Teorema de Bézout",
+    "com": null,
+    "evento": "VII EMPA"
+   },
+   {
+    "ano": 2022,
+    "titulo": "Abel-Prym maps for isotypical components of Jacobians",
+    "com": "J. Coelho",
+    "evento": "IV Congresso Brasileiro de Jovens Pesquisadores em Matemática Pura, Aplicada e Estatística"
+   },
+   {
+    "ano": 2019,
+    "titulo": "Mapas de Abel-Prym generalizados e exemplos",
+    "com": "J. Coelho",
+    "evento": "Seminário"
+   },
+   {
+    "ano": 2018,
+    "titulo": "Generalized Abel-Prym maps and examples",
+    "com": "J. Coelho",
+    "evento": "Workshop Geometry at the Frontier III"
+   },
+   {
+    "ano": 2011,
+    "titulo": "Análise Funcional e equações diferenciais parciais – o problema variacional da equação da onda",
+    "com": null,
+    "evento": "XIX Encontro de Iniciação Científica da UFPB"
+   },
+   {
+    "ano": 2010,
+    "titulo": "Um olhar interdisciplinar sobre a sequência de Fibonacci",
+    "com": null,
+    "evento": "XIII Encontro de Iniciação à Docência"
+   }
+  ],
+  "organizacao": [
+   {
+    "ano": 2023,
+    "titulo": "I Congresso de Ciência e Tecnologia do Oeste Potiguar"
+   }
+  ]
+ },
+ "orientacoes": {
+  "mestrado": [
+   {
+    "ano": 2026,
+    "aluno": "Emerson Eugenio Chaves da Cunha",
+    "titulo": "Conhecimento especializado de professores que ensinam matemática no âmbito da multiplicação de números decimais",
+    "curso": "PROFMAT – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Fabiana Monteiro Maia",
+    "titulo": "Construção do pensamento algébrico e os sentidos da igualdade: reflexões a partir de uma oficina com professores dos anos iniciais em Mossoró-RN",
+    "curso": "PROFMAT – UFERSA"
+   }
+  ],
+  "graduacao": [
+   {
+    "ano": 2026,
+    "aluno": "Jackson Michel da Costa Silva",
+    "titulo": "A Educação Financeira no Ensino da Matemática: um estudo de caso nos anos finais do Ensino Fundamental em uma escola municipal de Encanto/RN",
+    "curso": "Matemática – UFERSA"
+   },
+   {
+    "ano": 2026,
+    "aluno": "Ana Nery Rodrigues Reis",
+    "titulo": "A presença da mulher no ensino de Matemática: uma revisão sistemática da literatura sobre a produção científica brasileira (2015–2025)",
+    "curso": "Matemática – UFERSA"
+   },
+   {
+    "ano": 2026,
+    "aluno": "Samara Nóbrega de Oliveira Gonçalves",
+    "titulo": "Conteúdos matemáticos e contextualização nas questões do ENEM: uma análise das provas de 2021 a 2025",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2026,
+    "aluno": "Daiane Fernanda de Brito Sousa Simplicio",
+    "titulo": "Dificuldades na aprendizagem de Matemática na transição do 5º para o 6º ano do Ensino Fundamental: uma revisão sistemática da literatura com recorte temporal de 2016 a 2026",
+    "curso": "Matemática – UFERSA"
+   },
+   {
+    "ano": 2026,
+    "aluno": "Margarida Paulo da Silva",
+    "titulo": "Metodologias ativas no ensino da Matemática na EJA: um relato de experiência",
+    "curso": "Matemática – UFERSA"
+   },
+   {
+    "ano": 2026,
+    "aluno": "Alan Dhality Garcia de Sousa",
+    "titulo": "Teoria dos números e Criptografia RSA: fundamentos matemáticos e implementação computacional",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Miguel Fernandes de Melo Neto",
+    "titulo": "Análise das vantagens da simplificação de circuitos combinacionais pela minimização de expressões booleanas: uma simulação com Multisim",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Genison Silva de Freitas",
+    "titulo": "Desafios educacionais: uma análise das dificuldades enfrentadas por alunos da rede pública estadual em Caraúbas/RN na aprendizagem da Matemática no terceiro ano do Ensino Médio",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Antonio Lucas da Silva",
+    "titulo": "Entre números e vozes: percepções sobre Cálculo I e Geometria Analítica no BICT da UFERSA – Campus Caraúbas",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Francisco Vinicius de Brito Alencar",
+    "titulo": "Equações diferenciais ordinárias: as séries de potência como ferramenta de resolução",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Jamile Paulo de Almeida",
+    "titulo": "História e evolução da Geometria Analítica: um estudo sobre a contribuição de Descartes e sua relevância atual",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Jeany Moura de Melo",
+    "titulo": "Mapeando os PPCs do curso Interdisciplinar em Ciência e Tecnologia na região Nordeste: uma análise cienciométrica",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Wanderson Ramalho Dias",
+    "titulo": "Proposta de um algoritmo implementado em Python para solução numérica da equação diferencial da linha elástica de uma viga em balanço",
+    "curso": "Matemática – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Gabriel Castro dos Santos",
+    "titulo": "Uma análise dos números complexos: suas aplicações, representações e seus usos na engenharia e matemática",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2025,
+    "aluno": "Stenio Miranda Torres Filho",
+    "titulo": "Vícios digitais: um estudo de caso sobre os impactos em relação à aprendizagem matemática no contexto de uma escola",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2024,
+    "aluno": "Marilia Fonseca Andrade",
+    "titulo": "A perspectiva dos alunos surdos do CAS-Mossoró no processo de ensino da Matemática",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2024,
+    "aluno": "Dalison Emanuel da Silva Vieira",
+    "titulo": "A transformada de Laplace aplicada a circuitos elétricos",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2024,
+    "aluno": "Mateus Emanuel de Lima Freitas",
+    "titulo": "Cálculo diferencial e integral: aspectos históricos e evolução",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   },
+   {
+    "ano": 2022,
+    "aluno": "Gustavo dos Santos Azevedo Oliveira",
+    "titulo": "Os Teoremas de Sylow e aplicações",
+    "curso": "Matemática – UEPB"
+   }
+  ],
+  "mestrado_andamento": [
+   {
+    "aluno": "Daniel do Nascimento Rodrigues",
+    "inicio": 2025,
+    "titulo": null,
+    "curso": "PROFMAT – UFERSA"
+   },
+   {
+    "aluno": "Kryzia Rayna Nogueira Santos",
+    "inicio": 2025,
+    "titulo": null,
+    "curso": "PROFMAT – UFERSA"
+   },
+   {
+    "aluno": "Laênia Beserra da Conceição",
+    "inicio": 2025,
+    "titulo": null,
+    "curso": "PROFMAT – UFERSA"
+   }
+  ],
+  "graduacao_andamento": [
+   {
+    "aluno": "Paulo Arthur Praxedes de Brito",
+    "titulo": "Análise matemática para mitigação dos efeitos do sombreamento parcial em arranjos fotovoltaicos",
+    "curso": "Ciência e Tecnologia – UFERSA"
+   }
+  ]
+ },
+ "bancas": [
+  {
+   "ano": 2026,
+   "tipo": "Mestrado",
+   "aluno": "Ana Cristina Oliveira Pereira",
+   "titulo": "Histórias em quadrinhos com apoio da inteligência artificial: possibilidades para o ensino de Matemática no Ensino Médio",
+   "inst": "PROFMAT – UEPB"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Mestrado",
+   "aluno": "Alysson Bruno Mendonça de Farias",
+   "titulo": "A perspectiva do ensino exploratório para o ensino de geometria espacial nos anos finais do Ensino Fundamental",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Mestrado",
+   "aluno": "Talita Machado Leite Regis",
+   "titulo": "Educação matemática crítica como instrumento de promoção da consciência ambiental entre discentes da Escola Estadual de Educação Profissional de Limoeiro do Norte/CE",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Mestrado",
+   "aluno": "Pedro Lucas Lima da Silva",
+   "titulo": "Sequência didática para matemática financeira: uma abordagem para o ensino de educação financeira na Educação Básica",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Mestrado",
+   "aluno": "Mario Andreaza Fernandes de Sousa",
+   "titulo": "Resolução de equações do 2º grau com o uso do material dourado nos anos finais do Ensino Fundamental",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2023,
+   "tipo": "Mestrado",
+   "aluno": "Joice de Lima Costa Rocha",
+   "titulo": "A história da matemática como proposta de eletiva para o Novo Ensino Médio",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2021,
+   "tipo": "Mestrado",
+   "aluno": "Tiago de Castro Souza",
+   "titulo": "O Teorema de Pappus-Guldin e o Princípio de Cavalieri",
+   "inst": "PROFMAT – UNIVASF"
+  },
+  {
+   "ano": 2021,
+   "tipo": "Especialização",
+   "aluno": "Cleison Ferreira dos Santos",
+   "titulo": "Uma proposta didática para o ensino do círculo trigonométrico a partir das tecnologias digitais",
+   "inst": "Especialização em Ensino de Matemática – UNIVASF"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Graduação",
+   "aluno": "Elayne Tauany Ferreira Costa",
+   "titulo": "Aplicações de integração numérica em problemas de engenharia civil: proposta de resoluções detalhadas",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Graduação",
+   "aluno": "Enoy Fernandes Pimenta",
+   "titulo": "O PIBID na formação de professores de Matemática: um relato de experiência",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Graduação",
+   "aluno": "Francinilson Charles de Oliveira",
+   "titulo": "Perfil das questões de geometria do Exame Nacional de Acesso ao PROFMAT (ENA)",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Graduação",
+   "aluno": "Camila Cavalcante Gadelha",
+   "titulo": "Problemas de cálculo numérico aplicados à engenharia civil: o método dos mínimos quadrados e a ferramenta GeoGebra",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Rigna da Silva Santos",
+   "titulo": "Ações de extensão desenvolvidas no âmbito da UFERSA Campus Caraúbas em um recorte de 2019 a 2024",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Enthony Araujo de Oliveira",
+   "titulo": "Aplicação da transformada Z na análise de circuitos elétricos discretos",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Maria Eduarda Abrantes da Silva",
+   "titulo": "O Overleaf e a produção de trabalhos acadêmicos",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "João Vitor Moreno Matos",
+   "titulo": "O Symbolab como ferramenta didática",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Kennedy da Silva Batista",
+   "titulo": "Otimização e a elaboração de dietas balanceadas",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "Magda Jordana Fernandes",
+   "titulo": "A aplicação da inteligência artificial no ensino e aprendizagem da Matemática: uma revisão teórica",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "João Victor da Silva",
+   "titulo": "A aplicação do ensino exploratório no Cálculo I: um estudo sobre a utilização de tarefas matemáticas para o desenvolvimento conceitual",
+   "inst": "UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "Leandro Fernandes de Oliveira",
+   "titulo": "Ensino de Matemática na perspectiva da educação inclusiva: experiências docentes em escolas da rede estadual de ensino da cidade de Caraúbas/RN",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "João Paulo Medeiros do Nascimento",
+   "titulo": "Estudo da dinâmica populacional de colmeias de abelhas via funções",
+   "inst": "UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "Caio Max Ferreira dos Santos",
+   "titulo": "Integrais duplas e o volume de piscinas",
+   "inst": "UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "Ronaldo Oliveira de Araujo Junior",
+   "titulo": "Ressignificação do ensino de equações diferenciais: uma abordagem com mais aplicações",
+   "inst": "UFERSA"
+  },
+  {
+   "ano": 2024,
+   "tipo": "Graduação",
+   "aluno": "João Vitor Dantas de Sousa",
+   "titulo": "Taxa de crescimento da produção energética da civilização humana",
+   "inst": "UFERSA"
+  },
+  {
+   "ano": 2023,
+   "tipo": "Graduação",
+   "aluno": "Marcelo Vinicius de Lima Trindade",
+   "titulo": "Aprendizagem baseada em problemas no ensino da Matemática",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2023,
+   "tipo": "Graduação",
+   "aluno": "José César Augusto de Queiroz",
+   "titulo": "Estágio curricular supervisionado na Educação de Jovens e Adultos: o uso de metodologias ativas no ensino de Matemática",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2022,
+   "tipo": "Graduação",
+   "aluno": "Antonia Jerlivania Bento do Rego",
+   "titulo": "Relatório de Estágio Curricular Supervisionado II: Escola Estadual em Tempo Integral Dr. José Fernandes de Melo",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2022,
+   "tipo": "Graduação",
+   "aluno": "Maria Luciana de Araujo Silva",
+   "titulo": "Relatório de Estágio Curricular Supervisionado III: Escola Estadual Gilney de Souza",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2022,
+   "tipo": "Graduação",
+   "aluno": "Fábio Henrique de Queiroz Bezerra",
+   "titulo": "Residência pedagógica: relato de experiência na perspectiva EaD",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2022,
+   "tipo": "Graduação",
+   "aluno": "Railson de Medeiros Nóbrega Alves",
+   "titulo": "Simulações numéricas para aproximações de integrais",
+   "inst": "Matemática – UEPB"
+  },
+  {
+   "ano": 2021,
+   "tipo": "Graduação",
+   "aluno": "Luan de Lucena Felipe",
+   "titulo": "Sobre a geometria de quadriláteros inscritíveis: duas demonstrações e uma aplicação do Teorema de Ptolomeu",
+   "inst": "Matemática – UEPB"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Concurso público",
+   "aluno": null,
+   "titulo": "Banca examinadora do concurso público para professor efetivo",
+   "inst": "UERN"
+  },
+  {
+   "ano": 2022,
+   "tipo": "Concurso público",
+   "aluno": null,
+   "titulo": "Banca examinadora do concurso público para professor efetivo",
+   "inst": "UEPB"
+  }
+ ],
+ "projetos": {
+  "pesquisa_coordena": [
+   {
+    "cod": "PIG30025-2024",
+    "titulo": "Construindo caminhos para uma formação continuada de professores que ensinam matemática nos anos iniciais do Ensino Fundamental à luz da Neurociência",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PIG30029-2024",
+    "titulo": "Introdução a variedades abelianas",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PIG00003-2023",
+    "titulo": "Uma análise diacrônica de livros didáticos sobre a abordagem do conceito de funções",
+    "sit": "Finalizado"
+   },
+   {
+    "cod": "PIG30006-2022",
+    "titulo": "O Movimento da Matemática Moderna: influência na abordagem do conceito de funções nos livros didáticos",
+    "sit": "Finalizado"
+   }
+  ],
+  "pesquisa_participa": [
+   {
+    "cod": "PIC20001-2026",
+    "titulo": "Desenvolvimento do conhecimento especializado de professores de e que ensinam matemática por meio de tarefas para a formação no âmbito do pensamento algébrico",
+    "coord": "Luiza Helena Felix de Andrade",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PIC20007-2025",
+    "titulo": "Integração de materiais didáticos e oficinas do LEM no ensino de Pré-Cálculo: impactos no aprendizado e engajamento dos estudantes",
+    "coord": "Fabrício de Figueredo Oliveira",
+    "sit": "Finalizado"
+   },
+   {
+    "cod": "PIG00024-2025",
+    "titulo": "A formação matemática no Bacharelado Interdisciplinar em Ciência e Tecnologia: organização curricular, práticas pedagógicas e fatores de permanência no ensino superior",
+    "coord": "Kize Arachelli de Lira Silva",
+    "sit": "Relatório final submetido",
+    "funcao": "Vice-coordenadora"
+   },
+   {
+    "cod": "PIC20003-2024",
+    "titulo": "Mulheres na UFERSA: quem são, onde estão e o que precisam?",
+    "coord": "Luiza Helena Felix de Andrade",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PIC30004-2024",
+    "titulo": "Seminários de Álgebra: buscando conexões entre áreas de pesquisa",
+    "coord": "Antonival Lopes do Nascimento Filho",
+    "sit": "Em execução"
+   }
+  ],
+  "extensao_coordena": [
+   {
+    "cod": "PJ192-2024 / PJ033-2025 / PJ174-2025 / PJ094-2026",
+    "titulo": "Meu petisco, minha vida: cuidando do bem-estar dos animais da UFERSA – campus Caraúbas",
+    "anos": "2024–2026",
+    "sit": "Em execução (edição 2026); edições 2024 e 2025 concluídas"
+   },
+   {
+    "cod": "PJ117-2024",
+    "titulo": "DCT na Web",
+    "sit": "Concluída"
+   },
+   {
+    "cod": "EV102-2023",
+    "titulo": "Congresso de Ciência e Tecnologia do Oeste Potiguar",
+    "tipo": "Evento",
+    "sit": "Concluída",
+    "atividades": [
+     "Apresentações dinâmicas e impactantes: incrementando suas habilidades no Microsoft PowerPoint (minicurso)",
+     "Lógica matemática (minicurso)",
+     "Conhecendo um pouco sobre a Língua Brasileira de Sinais (minicurso)",
+     "O Arduino como ferramenta de automação (minicurso)",
+     "Elaboração de projetos de pesquisa (oficina)",
+     "Brincando com papel: a ciência da arte, a arte da ciência (oficina)",
+     "AutoCAD – introdução, interface e comandos iniciais (minicurso)",
+     "Introdução ao TeXstudio: dê adeus ao Word e ao PowerPoint (oficina)",
+     "Gestão de tempo e produtividade (oficina)"
+    ]
+   }
+  ],
+  "extensao_participa": [
+   {
+    "cod": "CR025-2026 / CR040-2025",
+    "titulo": "Construindo caminhos para uma formação continuada de professores que ensinam matemática nos anos iniciais do Ensino Fundamental à luz da Neurociência (curso)",
+    "coord": "Fabrício de Figueredo Oliveira",
+    "sit": "Ano III em execução (2026); edição 2025 concluída"
+   },
+   {
+    "cod": "EV073-2026",
+    "titulo": "II Arraiá Bilíngue: No Compasso da Mão e do Coração",
+    "coord": "Maria Ghisleny de Paiva Brasil",
+    "sit": "Concluída",
+    "tipo": "Evento"
+   },
+   {
+    "cod": "EV160-2026",
+    "titulo": "Vem ser UFERSA!",
+    "coord": "Josiane Marques da Silva",
+    "sit": "Concluída",
+    "tipo": "Evento"
+   },
+   {
+    "cod": "PJ077-2024",
+    "titulo": "A Saúde Única voltada ao Desenvolvimento Sustentável no Semiárido do Nordeste do Brasil: ações e perspectivas no ambiente escolar",
+    "coord": "Francisco Marlon Carneiro Feijó",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PJ159-2024",
+    "titulo": "Capacitação para o Exame Nacional de Acesso (ENA) do PROFMAT",
+    "coord": "Valdenize Lopes do Nascimento",
+    "sit": "Em execução"
+   },
+   {
+    "cod": "PJ120-2023",
+    "titulo": "DCT na Web",
+    "coord": "Daniely Formiga Braga",
+    "sit": "Concluída"
+   },
+   {
+    "cod": "PJ084-2022",
+    "titulo": "Projeto Prepara OBMEP – Caraúbas",
+    "coord": "Denilson Menezes de Jesus",
+    "sit": "Concluída"
+   }
+  ],
+  "ensino_monitoria_coordena": [
+   {
+    "ano": 2026,
+    "titulo": "Cálculo II",
+    "sit": "Em execução"
+   },
+   {
+    "ano": 2025,
+    "titulo": "Matemática Básica",
+    "sit": "Concluído"
+   },
+   {
+    "ano": 2025,
+    "titulo": "Álgebra Linear",
+    "sit": "Concluído"
+   },
+   {
+    "ano": 2023,
+    "titulo": "Introdução às Funções de Várias Variáveis",
+    "sit": "Concluído"
+   },
+   {
+    "ano": 2022,
+    "titulo": "Geometria Analítica",
+    "sit": "Concluído"
+   }
+  ],
+  "ensino_acoes_coordena": [
+   {
+    "cod": "EV005-2026",
+    "titulo": "Chega Mais, DCT",
+    "tipo": "Evento",
+    "sit": "Concluída",
+    "atividades": [
+     "Formação docente – Licenciatura em Física (palestra)",
+     "Palestra de boas-vindas + roda de conversa – BICT (manhã/tarde)",
+     "Palestra de boas-vindas + roda de conversa – BICT (noite)"
+    ]
+   },
+   {
+    "cod": "PJ033-2023",
+    "titulo": "Matemática Básica",
+    "tipo": "Projeto",
+    "sit": "Concluída"
+   }
+  ]
+ },
+ "atualizado": "dezembro de 2026"
+}
