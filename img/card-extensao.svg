@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a0f22"/><stop offset="1" stop-color="#961e3c"/></linearGradient></defs>
+<rect width="640" height="480" fill="url(#b)"/>
+<path d="M0 0V480 M32 0V480 M64 0V480 M96 0V480 M128 0V480 M160 0V480 M192 0V480 M224 0V480 M256 0V480 M288 0V480 M320 0V480 M352 0V480 M384 0V480 M416 0V480 M448 0V480 M480 0V480 M512 0V480 M544 0V480 M576 0V480 M608 0V480 M640 0V480 M0 0H640 M0 32H640 M0 64H640 M0 96H640 M0 128H640 M0 160H640 M0 192H640 M0 224H640 M0 256H640 M0 288H640 M0 320H640 M0 352H640 M0 384H640 M0 416H640 M0 448H640 M0 480H640" stroke="#fff" stroke-opacity=".05"/>
+<rect x="48.0" y="24.0" width="336.0" height="336.0" fill="#fff" fill-opacity="0.156" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="216.0" y="225.6" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#fff" fill-opacity=".32">21</text>
+<rect x="384.0" y="24.0" width="208.0" height="208.0" fill="#fff" fill-opacity="0.108" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="488.0" y="148.8" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#fff" fill-opacity=".32">13</text>
+<rect x="464.0" y="232.0" width="128.0" height="128.0" fill="#fff" fill-opacity="0.078" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="528.0" y="308.8" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#fff" fill-opacity=".32">8</text>
+<rect x="384.0" y="280.0" width="80.0" height="80.0" fill="#fff" fill-opacity="0.060" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="424.0" y="328.0" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#fff" fill-opacity=".32">5</text>
+<rect x="384.0" y="232.0" width="48.0" height="48.0" fill="#fff" fill-opacity="0.048" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<text x="408.0" y="260.8" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#fff" fill-opacity=".32">3</text>
+<rect x="432.0" y="232.0" width="32.0" height="32.0" fill="#fff" fill-opacity="0.042" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="448.0" y="264.0" width="16.0" height="16.0" fill="#fff" fill-opacity="0.036" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="432.0" y="264.0" width="16.0" height="16.0" fill="#fff" fill-opacity="0.036" stroke="#ffd2dc" stroke-opacity=".55" stroke-width="1.3"/>
+<path d="M48.0 360.0 A336.0 336.0 0 0 1 384.0 24.0 A208.0 208.0 0 0 1 592.0 232.0 A128.0 128.0 0 0 1 464.0 360.0 A80.0 80.0 0 0 1 384.0 280.0 A48.0 48.0 0 0 1 432.0 232.0 A32.0 32.0 0 0 1 464.0 264.0 A16.0 16.0 0 0 1 448.0 280.0 A16.0 16.0 0 0 1 432.0 264.0" fill="none" stroke="#ffb35c" stroke-width="3.4" stroke-linecap="round"/>
+<text x="580" y="62" text-anchor="end" font-family="Cambria Math,STIX Two Math,Times New Roman,serif" font-style="italic" font-size="22" fill="#fff" fill-opacity=".75">φ = (1 + √5)/2</text>
+</svg>
