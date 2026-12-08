@@ -12,18 +12,19 @@
 /* VOICE everyday, academic: calm, exact, generous with air
    IDEA the material itself: white printed sheets of the notes laid on the course's colour, like her LaTeX boxes
    PICTURE her own TikZ figures (cônicas, superfícies, sólidos) on white sheets in the first screen
-   COLOUR her notes' palette: azul #005493 leads, verde #008060 supports, laranja #d66e00 accent, vinho #961e3c for reviews
+   COLOUR her notes' palette: azul #7a4a2a leads, verde #008060 supports, laranja #d66e00 accent, vinho #961e3c for reviews
    TYPE Spectral 600 for titles (book-like) + Inter for text
    LAYOUT band with title and sheets side by side on laptop; on phone title, sheets, then content */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1620);--ink:light-dark(#14202b,#e8eef4);--mut:light-dark(#4f5d6a,#a9b6c2);--line:light-dark(#dbe2e8,#26343f);--soft:light-dark(#f1f5f8,#14212c);--azul:#005493;--verde:#008060;--laranja:#d66e00;--vinho:#961e3c;--band:light-dark(#005493,#0a3a63);--link:light-dark(#005493,#7fb6e6)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#1a130e);--card:light-dark(#ffffff,#211810);--side:light-dark(#f3ebe1,#21170f);--ink:light-dark(#2a1d15,#f1e8e0);--mut:light-dark(#6b5a4c,#bfae9e);--line:light-dark(#e6dacd,#3a2d23);--soft:light-dark(#f3ebe1,#241a13);--azul:#7a4a2a;--verde:#008060;--laranja:#d66e00;--vinho:#961e3c;--band:light-dark(#5a3825,#3a2418);--link:light-dark(#7a4a2a,#e0b48c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
 a{color:var(--link)}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pdesc,.lead,.ib .about p,.tl .ttl,.box p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
@@ -33,195 +34,99 @@ img{max-width:100%;display:block}
 <body>
 
 <style>
-.top{background:var(--band);color:#fff;padding:12px max(5vw,16px);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.15)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.top .home{color:#fff;text-decoration:none;font:600 18px/1.2 Spectral,Georgia,serif;margin-right:auto}
-.top nav{display:flex;flex-wrap:wrap;gap:4px}
-.top nav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
-.top nav a:hover,.top nav a[aria-current=page]{background:rgba(255,255,255,.16)}
-.dd{position:relative}
-.dd button{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;padding:8px 12px;border-radius:6px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.dd button:hover,.dd button[aria-expanded=true],.dd button.cur{background:rgba(255,255,255,.16)}
-.dd button:focus-visible,.top nav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.ddmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:250px;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);padding:6px;z-index:10}
-.top .ddmenu a{display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);padding:10px 12px;border-radius:6px;min-height:44px;border-left:4px solid var(--c)}
-.top .ddmenu a:hover,.top .ddmenu a[aria-current=page]{background:var(--soft)}
-.ddmenu small{color:var(--mut);font-size:13px}
-@media(max-width:560px){.ddmenu{right:auto;left:0}}
-#navBtn{display:none;font:inherit;font-size:15px;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.6);border-radius:6px;padding:0 14px;min-height:40px;cursor:pointer}
-@media(max-width:1040px){#navBtn{display:inline-flex;align-items:center;gap:6px}.top nav{display:none;flex-basis:100%;padding:6px 0 4px}.top nav.open{display:flex}.ddmenu{right:auto;left:0}}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:32px 26px 24px;display:flex;flex-direction:column}
+.side .me{display:block;text-decoration:none;color:var(--ink)}
+.side .me img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 8px 22px -12px rgba(60,35,20,.6);margin-bottom:16px}
+.side .me b{display:block;font:500 25px/1.2 Spectral,Georgia,serif}
+.side .role{font-size:14px;color:var(--mut);margin:6px 0 20px}
+.side nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.side nav>a,.side nav .grp>a{text-decoration:none;color:var(--ink);padding:9px 8px;border-bottom:1px solid var(--line);font-size:15.5px;border-radius:0}
+.side nav a:hover{color:var(--link);background:color-mix(in srgb,var(--azul) 6%,transparent)}
+.side nav a[aria-current=page]{color:var(--link);font-weight:600;background:color-mix(in srgb,var(--azul) 9%,transparent)}
+.side .sub{display:flex;flex-direction:column;padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.side .sub a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mut);font-size:14.5px;padding:6px 8px 6px 20px}
+.side .sub a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.side .grp>a{display:block}
+.side .ct{margin-top:20px;font-size:13.5px;color:var(--mut);line-height:1.75}
+.side .ct a{color:var(--link)}
+.side .minis{margin-top:16px}
+#navBtn{display:none;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:0 14px;min-height:42px;cursor:pointer;align-items:center;gap:6px}
+.content{min-width:0;padding:0 clamp(20px,4.5vw,72px)}
+.content>main,.content>footer{max-width:980px}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{position:sticky;top:0;z-index:6;height:auto;max-height:100vh;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
+ .side .top1{display:flex;align-items:center;gap:12px}
+ .side .me{display:flex;align-items:center;gap:12px;margin-right:auto}
+ .side .me img{width:46px;height:46px;margin:0;border-width:2px}
+ .side .me b{font-size:18px}
+ .side .role{display:none}
+ #navBtn{display:inline-flex}
+ .side .more{display:none}
+ .side.open .more{display:block;padding:12px 0 6px}
+}
 </style>
-<header class="top"><div class="wrap">
-  <a class="home" href="#">Profa. Kelyane Abreu</a>
-  <button type="button" id="navBtn" aria-expanded="false" aria-controls="mainnav">Menu <span aria-hidden="true">☰</span></button>
-  <nav id="mainnav">
-    <div class="dd">
-      <button type="button" id="ddBtn" aria-expanded="false" aria-controls="ddMenu">Disciplinas <span aria-hidden="true">▾</span></button>
-      <div class="ddmenu" id="ddMenu" hidden></div>
-    </div>
-    <a href="#formacao" data-r="formacao">Formação</a>
-    <a href="#orientacoes" data-r="orientacoes">Orientações</a>
-    <a href="#bancas" data-r="bancas">Bancas</a>
-    <a href="#projetos" data-r="projetos">Projetos</a>
-    <a href="#publicacoes" data-r="publicacoes">Publicações</a>
-    <a href="#sobre" data-r="sobre">Sobre</a>
-  </nav>
-</div></header>
+<div class="shell">
+<aside class="side" id="side">
+ <div class="top1"><a class="me" href="#"><img src="img/foto.jpg" alt="Foto da Profa. Kelyane Barboza de Abreu" width="140" height="140"><b>Kelyane Barboza de Abreu</b></a>
+ <button type="button" id="navBtn" aria-expanded="false" aria-controls="sideMore">Menu <span aria-hidden="true">☰</span></button></div>
+ <div class="more" id="sideMore">
+ <p class="role">Professora Adjunta · UFERSA Caraúbas</p>
+ <nav id="mainnav" aria-label="Seções">
+  <a href="#formacao" data-r="formacao">Formação</a>
+  <div class="grp"><a href="#disciplinas" data-r="disciplinas">Disciplinas</a><div class="sub" id="subDisc"></div></div>
+  <a href="#publicacoes" data-r="publicacoes">Pesquisa e publicações</a>
+  <a href="#orientacoes" data-r="orientacoes">Orientações</a>
+  <a href="#bancas" data-r="bancas">Bancas</a>
+  <a href="#projetos" data-r="projetos">Projetos</a>
+  <a href="#sobre" data-r="sobre">Sobre</a>
+ </nav>
+ <div class="ct"><a href="mailto:kelyane.abreu@ufersa.edu.br">kelyane.abreu@ufersa.edu.br</a><br><a href="https://lattes.cnpq.br/9795105644885809">Lattes</a> · <a href="https://orcid.org/0000-0001-7485-1762">ORCID</a><br>DCT – UFERSA, RN 233<br>Caraúbas – RN, 59780-000</div>
+ <div class="minis"><button type="button" id="shareBtn" class="mini"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg></span>Compartilhar</button><button type="button" id="qrBtn" class="mini"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/></svg></span>QR code</button></div>
 
-<style>
-.hero{background:var(--band);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:clamp(32px,4.5vw,64px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4.5vw,64px);align-items:center}
-.hero h1{font:300 clamp(32px,3.6vw,44px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}
-.hero .cargo{color:#d6e6f5;margin:10px 0 0;font-size:16.5px;line-height:1.55}
-.hero .sep{text-align:center;color:#b9d2ea;margin:20px 0;letter-spacing:.1em}
-.hero dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;font-size:16.5px}
-.hero dt{color:#b9d2ea}
-.hero a{color:#fff}
-.hero dd{margin:0}
-.hlinks{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:17px}
-.hlinks span{color:rgba(255,255,255,.4)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;border-left:5px solid var(--c)}
-.stat:hover{background:var(--soft)}
-.stat b{display:block;font:600 34px/1 Spectral,Georgia,serif;color:var(--c)}
-.stat span{font-size:15px;color:var(--mut)}
-.stats-band{padding-bottom:0}
-.stats-band h2{font-size:32px;margin-bottom:18px}
-.hfoto{margin:0}
-.hfoto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:4px solid rgba(255,255,255,.9);box-shadow:0 16px 34px -16px rgba(0,0,0,.6)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hfoto{order:-1}}
-@media(max-width:480px){.hero dl{grid-template-columns:1fr;gap:2px}.hero dd{margin-bottom:10px}}
-.sheets{position:relative;height:clamp(260px,32vw,400px)}
-.sheet{position:absolute;background:#fff;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -14px rgba(0,0,0,.55);padding:18px;display:flex;align-items:center;justify-content:center}
-.sheet img{width:100%;height:100%;object-fit:contain}
-.s1{left:0;top:4%;width:62%;height:78%;transform:rotate(-2.5deg)}
-.s2{right:0;bottom:0;width:52%;height:72%;transform:rotate(2deg)}
-.sheet small{position:absolute;left:14px;bottom:8px;font-size:12px;color:#5b6772}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.sheets{height:300px}}
-</style>
+ </div>
+</aside>
+<div class="content">
+
 <main id="view-home" class="view">
 <style>
-.pf{max-width:1240px;margin:clamp(14px,2.5vw,28px) auto 0;padding:0 max(2.5vw,12px)}
-.ic svg,.pf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.cover{position:relative;border-radius:18px;overflow:hidden;height:clamp(190px,30vw,340px);background:#0b2540}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:center}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,40,0) 55%,rgba(6,22,40,.45))}
-.cover .pills{position:absolute;top:14px;left:14px;display:flex;gap:8px;z-index:1;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(10,25,45,.7);color:#fff;border-radius:20px;padding:5px 12px;font-size:13.5px;backdrop-filter:blur(4px)}
-.pill i{width:9px;height:9px;border-radius:50%;background:#33c27f}
-.cover .plate{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(14px,2.6vw,30px);z-index:1;background:rgba(0,40,85,.88);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:12px 20px;text-align:right}
-.plate small{display:block;font-size:12px;letter-spacing:.06em;opacity:.85}
-.plate b{font:600 clamp(18px,2.4vw,28px)/1.1 Spectral,Georgia,serif}
-.ptop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:-64px;position:relative;z-index:2}
-.av{width:clamp(104px,13vw,150px);height:clamp(104px,13vw,150px);border-radius:22px;object-fit:cover;border:5px solid var(--bg);box-shadow:0 10px 26px -12px rgba(0,0,0,.55);background:#fff;margin-left:clamp(8px,2vw,24px)}
-.pname{font:800 clamp(30px,3.6vw,44px)/1.08 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 6px;color:var(--ink)}
-.ptag{color:var(--link);font-weight:600;font-size:17px;margin:0 0 12px}
-.pdesc{font-size:16.5px;max-width:40em;margin:0 0 16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:13.5px;color:var(--ink)}
-.tags span:first-child{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
-.info{align-self:end;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 10px 30px -22px rgba(0,0,0,.5);overflow:hidden}
-.info a,.info div.r{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:52px}
-.info>:last-child{border-bottom:0}
-.info a:hover{background:var(--soft)}
-.info .ic{color:var(--link)}
-.info small{display:block;color:var(--mut);font-size:13.5px}
-.info .cv{color:var(--mut)}
-.info .cv svg{width:16px;height:16px}
-.actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;margin-top:22px;overflow:hidden}
-.actions a,.actions button{display:flex;gap:10px;align-items:center;padding:14px 16px;min-height:64px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
-.actions>:last-child{border-right:0}
-.actions a:hover,.actions button:hover{background:var(--soft)}
-.actions b{display:block;font-size:14.5px;font-weight:600}
-.actions small{display:block;font-size:12.5px;color:var(--mut)}
-.actions .dark{background:#0b2a4a;color:#fff}.actions .dark small{color:#bcd0e6}.actions .dark:hover{background:#123a63}
-.feats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:6px}
-.feats a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;text-decoration:none;color:var(--ink)}
-.feats a:hover{background:var(--soft)}
-.feats .ic{color:var(--link)}.feats .ic svg{width:28px;height:28px}
-.feats b{display:block;font-size:14.5px}
-.feats small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
-.cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.card{position:relative;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:block;color:#fff;text-decoration:none;background:#fff}
-.card img{width:100%;height:100%;object-fit:cover}
-.card.fig{background:var(--cc)}
-.card.fig img{position:absolute;inset:0 0 auto 0;height:calc(100% - 118px);object-fit:contain;padding:12px;background:#fff}
-.card.fig::after{display:none}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(4,18,34,.88))}
-.card .ct{position:absolute;left:18px;right:64px;bottom:16px;z-index:1}
-.card .ct b{display:block;font-size:19px;font-weight:700}
-.card .ct small{display:block;font-size:14px;opacity:.9;line-height:1.35}
-.card .go{position:absolute;right:16px;bottom:18px;z-index:1;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center}
-.card .go svg{width:18px;height:18px}
-.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
-.dots button[aria-current=true]{background:var(--link)}
-.ctas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin:22px 0 clamp(30px,4vw,56px)}
-.ctas a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
-.ctas a:hover{background:var(--soft)}
-.ctas a.main{background:#0b2a4a;border-color:#0b2a4a;color:#fff;justify-content:space-between;padding:0 22px}
-.ctas a.main small{display:block;font-weight:400;font-size:13.5px;color:#bcd0e6}
-.ctas a.main:hover{background:#123a63}
-dialog.qr{border:0;border-radius:16px;padding:24px;text-align:center;background:#fff;color:#14202b;max-width:min(92vw,360px)}
+.ic svg,.mini svg,.pbtns svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.minis{display:flex;gap:8px;flex-wrap:wrap}
+.mini{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mini:hover{border-color:var(--azul)}
+.mini .ic{color:var(--link);display:inline-flex}.mini svg{width:17px;height:17px}
+.hsec{margin:0 0 46px}
+.vh+.hsec{padding-top:56px}
+h2.ul{font:500 clamp(26px,2.6vw,30px)/1.2 Spectral,Georgia,serif;margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--azul);display:inline-block}
+.lead2{font:400 19px/1.72 Spectral,Georgia,serif;color:var(--ink);text-align:justify;hyphens:auto;margin:0}
+.dlist{border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.drow .th{width:64px;height:64px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;background:#fff;padding:4px;display:block}
+.drow .th img{width:100%;height:100%;object-fit:contain}
+.drow h3{font:600 20px/1.25 Spectral,Georgia,serif;margin:0}
+.drow h3 a{color:var(--ink);text-decoration:none}.drow h3 a:hover{color:var(--c)}
+.drow p{margin:2px 0 0;color:var(--mut);font-size:14.5px}
+.drow .lk{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.drow .lk a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:var(--card);font-weight:500}
+.drow .lk a:hover{border-color:var(--c);color:var(--c)}
+.hsec ul{margin:0;padding-left:20px}
+.hsec li{margin:7px 0}
+dialog.qr{border:0;border-radius:16px;padding:24px;text-align:center;background:#fff;color:#2a1d15;max-width:min(92vw,360px)}
 dialog.qr::backdrop{background:rgba(0,0,0,.5)}
 dialog.qr #qrbox{display:grid;place-items:center;margin:14px auto}
 dialog.qr button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #ccd;background:#fff;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2a4a;color:#fff;padding:10px 18px;border-radius:10px;z-index:20;font-size:15px}
-@media(max-width:980px){.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.actions>:nth-child(3){border-right:0}.actions>:nth-child(-n+3){border-bottom:1px solid var(--line)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feats a:last-child{grid-column:1/-1}}
-@media(max-width:860px){.ptop{grid-template-columns:1fr}.info{align-self:auto}.cards{grid-auto-columns:minmax(250px,80%)}.ctas{grid-template-columns:1fr}}
-@media(max-width:520px){.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.actions>*{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.actions>:nth-child(2n){border-right:0!important}.actions>:nth-last-child(-n+2){border-bottom:0}.feats{grid-template-columns:1fr}.cover .plate{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3e2518;color:#fff;padding:10px 18px;border-radius:10px;z-index:20;font-size:15px}
+@media(max-width:620px){.drow{grid-template-columns:52px minmax(0,1fr)}.drow .th{width:52px;height:52px}.drow .lk{grid-column:2;justify-content:flex-start}.vh+.hsec{padding-top:30px}}
 </style>
-<div class="pf">
- <div class="cover">
-  <img src="img/banner-matematica.svg" alt="Ilustração matemática: soma de Riemann, hiperboloide de uma folha, elipse e hipérbole, soma de vetores" width="1440" height="510">
-  <div class="pills"><span class="pill">Ensino e pesquisa em Matemática</span><span class="pill"><i></i>UFERSA · Caraúbas</span></div>
- </div>
- <div class="ptop">
-  <div>
-   <img class="av" src="img/foto.jpg" alt="Foto da Profa. Kelyane Barboza de Abreu" width="150" height="150">
-   <h1 class="pname">Kelyane Barboza de Abreu</h1>
-   <p class="ptag">Ensino · Pesquisa · Extensão</p>
-   <p class="pdesc">Professora Adjunta da UFERSA, campus Caraúbas, coordenadora do curso Interdisciplinar em Ciência e Tecnologia e docente do PROFMAT. Doutora em Matemática pela UFF, pesquisa Geometria Algébrica e atua na formação de professores que ensinam Matemática.</p>
-   <div class="tags"><span>Professora</span><span>PROFMAT</span><span>Geometria Algébrica</span><span>Educação Matemática</span><span>Doutora UFF, 2019</span></div>
-  </div>
-  <div class="info">
-   <a href="#sobre"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span>Professora Adjunta<small>Departamento de Ciências e Tecnologia</small></span><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
-   <div class="r"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>UFERSA – Campus Caraúbas<small>RN 233, Caraúbas – RN, 59780-000</small></span><span></span></div>
-   <a href="mailto:kelyane.abreu@ufersa.edu.br"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>kelyane.abreu@ufersa.edu.br<small>E-mail institucional</small></span><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
-   <a href="https://lattes.cnpq.br/9795105644885809"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c1-2 5-2 6 0"/></svg></span><span>Currículo Lattes<small>lattes.cnpq.br/9795105644885809</small></span><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
-   <a href="https://orcid.org/0000-0001-7485-1762"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span>ORCID<small>0000-0001-7485-1762</small></span><span class="cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></a>
-  </div>
- </div>
- <nav class="actions" aria-label="Ações rápidas">
-  <a href="#calculo-2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><span><b>Disciplinas</b><small>Notas, slides e listas</small></span></a>
-  <a href="#publicacoes"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Publicações</b><small>Artigos e capítulos</small></span></a>
-  <a href="mailto:kelyane.abreu@ufersa.edu.br"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>E-mail</b><small>Fale comigo</small></span></a>
-  <a href="https://lattes.cnpq.br/9795105644885809"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 10h4M14 14h4M6 16c1-2 5-2 6 0"/></svg></span><span><b>Lattes</b><small>Currículo completo</small></span></a>
-  <button type="button" id="shareBtn"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg></span><span><b>Compartilhar</b><small>Copiar o link</small></span></button>
-  <button type="button" id="qrBtn" class="dark"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/></svg></span><span><b>QR code</b><small>Abrir no celular</small></span></button>
- </nav>
- <div class="feats">
-  <a href="#calculo-2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></span><span><b>Material aberto</b><small>Notas, slides e listas sob licença CC</small></span></a>
-  <a href="#publicacoes"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M3 12v0M12 3c3 2 3 16 0 18"/></svg></span><span><b>Geometria Algébrica</b><small>Variedades abelianas e mapas de Abel-Prym</small></span></a>
-  <a href="#orientacoes"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.6 5 4.5"/></svg></span><span><b>Orientações</b><small>PROFMAT e trabalhos de graduação</small></span></a>
-  <a href="#projetos"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7 17 3 14 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 14 17 17 12 21z"/></svg></span><span><b>Extensão</b><small>Projetos no campus Caraúbas</small></span></a>
-  <a href="#formacao"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Formação</b><small>Tese, dissertação e TCC para baixar</small></span></a>
- </div>
- <div class="cards" id="cards">
-  <a class="card fig" href="#calculo-2" style="--cc:#006b50"><img src="img/c2_solido-disco.svg" alt=""><span class="ct"><b>Cálculo II</b><small>Integrais e aplicações: 17 aulas e 13 listas</small></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <a class="card fig" href="#geometria-analitica" style="--cc:#005493"><img src="img/ga_ffig66.svg" alt=""><span class="ct"><b>Geometria Analítica</b><small>Vetores, retas, planos, cônicas e quádricas</small></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <a class="card fig" href="#matematica-basica" style="--cc:#b85d00"><img src="img/mb_ciclo.svg" alt=""><span class="ct"><b>Matemática Básica</b><small>Da álgebra à derivada: 26 aulas e 25 listas</small></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <a class="card" href="#publicacoes"><img src="img/card-pesquisa.jpg" alt=""><span class="ct"><b>Pesquisa e publicações</b><small>Geometria Algébrica e Educação Matemática</small></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  <a class="card" href="#projetos"><img src="img/card-extensao.svg" alt=""><span class="ct"><b>Projetos e extensão</b><small>Pesquisa, extensão e ensino na UFERSA</small></span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
- </div>
- <div class="dots" id="dots"></div>
- <div class="ctas">
-  <a class="main" href="#calculo-2"><span><span style="display:block">Acessar as disciplinas</span><small>Notas de aula, slides e listas com respostas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a href="#orientacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.6 5 4.5"/></svg> Orientações e bancas</a>
-  <a href="#sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Sobre a professora</a>
- </div>
-</div>
+<h1 class="vh">Kelyane Barboza de Abreu</h1>
+<section class="hsec"><h2 class="ul">Apresentação</h2>
+<p class="lead2">Sou professora adjunta da UFERSA, campus Caraúbas, coordenadora do curso Interdisciplinar em Ciência e Tecnologia e docente do PROFMAT. Doutora em Matemática pela UFF, pesquiso Geometria Algébrica e atuo na formação de professores que ensinam Matemática.</p></section>
+<section class="hsec" id="disciplinas"><h2 class="ul">Disciplinas</h2><div class="dlist" id="dlist"></div></section>
+<section class="hsec"><h2 class="ul">Pesquisa</h2><ul>
+<li>Geometria Algébrica: variedades abelianas e mapas de Abel-Prym.</li>
+<li>Educação Matemática: formação de professores que ensinam Matemática.</li>
+<li><a href="#publicacoes">Ver publicações</a> · <a href="#projetos">Ver projetos</a></li></ul></section>
 <dialog class="qr" id="qrDlg" aria-labelledby="qrT"><h2 id="qrT" style="font-size:22px">Abrir no celular</h2><p style="margin:6px 0 0;font-size:15px">Aponte a câmera para o código.</p><div id="qrbox"></div><p style="font-size:14px;margin:0 0 14px">kelyaneabreu.github.io</p><button type="button" id="qrClose">Fechar</button></dialog>
 </main>
 
@@ -241,26 +146,26 @@ dialog.qr button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;b
 @media(max-width:760px){.chero .wrap{grid-template-columns:1fr}.subnav{top:105px}}
 </style>
 <style>
-.cover.sm{height:clamp(150px,19vw,230px)}
-.cover.sm::after{background:linear-gradient(180deg,rgba(6,22,40,0) 40%,rgba(6,22,40,.45)),linear-gradient(90deg,color-mix(in srgb,var(--tint,#005493) 38%,transparent),transparent 70%)}
-.cover .figp{position:absolute;right:clamp(14px,3vw,36px);top:50%;transform:translateY(-50%);z-index:1;background:#fff;border-radius:12px;padding:8px;width:clamp(120px,16vw,200px);aspect-ratio:4/3;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
-.cover .figp img{width:100%;height:100%;object-fit:contain}
-.inner .ptop{margin-top:-56px}
-.inner .pname{font-size:clamp(28px,3.4vw,40px)}
-.info a[aria-current=page]{background:var(--soft);font-weight:600}
-.info a[aria-current=page] .ic{color:var(--c,var(--link))}
-.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.pbtns a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.pbtns a.pri{background:#0b2a4a;border-color:#0b2a4a;color:#fff}
-.pbtns a:hover{filter:brightness(1.08)}
-.pbtns svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ib{padding-bottom:clamp(30px,4vw,56px)}
+.phd{padding:52px 0 6px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.phd.wf{grid-template-columns:minmax(0,1fr) 220px}
+.phd .kick{margin:0 0 6px;color:var(--c);font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.phd h1{font:500 clamp(32px,4vw,44px)/1.12 Spectral,Georgia,serif;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--c);display:inline-block}
+.phd .pdesc{font-size:17px;color:var(--ink);max-width:44em;margin:0 0 14px}
+.phd .nums{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.phd .nums span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.phd .nums b{color:var(--c);font-weight:700}
+.figp{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.figp img{width:100%;height:170px;object-fit:contain}
+.figp figcaption{font-size:12.5px;color:#6b5a4c;margin-top:4px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.pbtns a.pri{background:var(--c);border-color:var(--c);color:#fff}
+.pbtns a:hover{border-color:var(--c)}
+.ib{padding-bottom:20px}
 .ib>.band,.ib>section{padding:22px 0 0!important;background:transparent!important}
-.ib>.band>.wrap,.ib>section>.wrap{max-width:none;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);background:var(--bg)}
+.ib>.band>.wrap,.ib>section>.wrap{max-width:none;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px);background:var(--card)}
 .ib .about .wrap{display:grid}
-@media(max-width:860px){.cover .figp{width:120px}}
-@media(max-width:860px){.inner .info{display:flex;overflow-x:auto;scrollbar-width:none;border-radius:12px}.inner .info::-webkit-scrollbar{display:none}.inner .info>a{flex:none;display:flex;gap:8px;border-bottom:0;border-right:1px solid var(--line);min-height:48px;padding:10px 14px}.inner .info small,.inner .info .cv{display:none}.inner .info .ic svg{width:18px;height:18px}}
-@media(max-width:520px){.cover .figp{display:none}}
+@media(max-width:760px){.phd.wf{grid-template-columns:1fr}.figp{max-width:260px}.phd{padding-top:30px}}
 </style>
 <main id="view-course" class="view" hidden></main>
 
@@ -305,13 +210,13 @@ h2.sec{font-size:clamp(28px,3vw,36px);margin-bottom:8px}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .about ul{padding-left:1.1em;margin:10px 0}
 .about li{margin:4px 0}
-.box{border:1px solid var(--line);border-left:5px solid var(--c,var(--azul));border-radius:6px;padding:18px 20px}
+.box{align-self:start;border:1px solid var(--line);border-left:5px solid var(--c,var(--azul));border-radius:6px;padding:18px 20px}
 .box h3{font-size:22px;margin-bottom:8px}
 .box p{margin:8px 0}
 @media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
-footer{background:var(--band);color:#dbe8f4;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;margin-top:30px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
-footer a{color:#fff}
+footer a{color:var(--link)}
 footer p{margin:4px 0}
 </style>
 <style>
@@ -320,13 +225,14 @@ footer p{margin:4px 0}
 .pav{width:clamp(72px,9vw,104px);height:clamp(72px,9vw,104px);border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);background:#fff}
 @media(max-width:480px){.phead .wrap{grid-template-columns:1fr}}
 .phead h1{font-size:clamp(32px,4.2vw,46px)}
-.phead p{color:#dbe8f4;max-width:44em;margin:12px 0 0;font-size:17px}
+.phead p{color:#f1e3d3;max-width:44em;margin:12px 0 0;font-size:17px}
 .phead .nums{color:#fff;margin:18px 0 0}.phead .nums b{color:#fff}
 .cv{--c:var(--azul)}
+.ib>section.cv>.wrap{background:var(--card)}
 .cv h2{font-size:clamp(24px,2.6vw,30px);margin:0 0 6px}
 .cv h3.yr{font:600 20px/1.1 Spectral,Georgia,serif;color:var(--azul);margin:22px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-:root[data-theme=dark] .cv h3.yr{color:#7fb6e6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cv h3.yr{color:#7fb6e6}}
+:root[data-theme=dark] .cv h3.yr{color:#e0b48c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cv h3.yr{color:#e0b48c}}
 .cv .sec{margin-bottom:34px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
 .item .t{font-weight:600;line-height:1.4}
@@ -335,7 +241,7 @@ footer p{margin:4px 0}
 .item .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .tagx{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 9px;border-radius:10px;background:var(--soft);color:var(--mut);margin:0 6px 4px 0}
 .tagx.on{background:color-mix(in srgb,var(--verde) 16%,transparent);color:light-dark(#00664c,#6fd3b3)}
-.tagx.role{background:color-mix(in srgb,var(--azul) 14%,transparent);color:light-dark(#004377,#9fc8ef)}
+.tagx.role{background:color-mix(in srgb,var(--azul) 14%,transparent);color:light-dark(#5a3420,#e0b48c)}
 .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
 .tl li{position:relative;padding:0 0 30px 26px}
 .tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--azul)}
@@ -391,10 +297,12 @@ footer p{margin:4px 0}
 </div>
 </main>
 
-<footer class="band"><div class="wrap">
+<footer><div class="wrap" style="padding:22px 0 30px">
   <div><p><b>Profa. Kelyane Barboza de Abreu</b></p><p>UFERSA – Departamento de Ciências e Tecnologia, Caraúbas</p><p><a href="mailto:kelyane.abreu@ufersa.edu.br">kelyane.abreu@ufersa.edu.br</a></p><p><a href="https://lattes.cnpq.br/9795105644885809">Lattes</a> · <a href="https://orcid.org/0000-0001-7485-1762">ORCID</a></p></div>
   <div style="max-width:30em"><p>Notas, slides e listas próprias sob licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR">CC BY-NC-SA 4.0</a>: pode copiar e adaptar, citando a autora, sem fins comerciais e com a mesma licença.</p></div>
 </div></footer>
+</div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
@@ -402,7 +310,7 @@ footer p{margin:4px 0}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C={
  'matematica-basica':{
-  nome:'Matemática Básica',cor:'#b85d00',bg:'light-dark(#b85d00,#5a2e00)',solid:'#b85d00',fig:'img/mb_ciclo.svg',figcap:'Ciclo trigonométrico (Cap. 7)',capa:'img/capa_mb.jpg',
+  nome:'Matemática Básica',curto:'Da álgebra à derivada',cor:'#b85d00',bg:'light-dark(#b85d00,#5a2e00)',solid:'#b85d00',fig:'img/mb_ciclo.svg',figcap:'Ciclo trigonométrico (Cap. 7)',capa:'img/capa_mb.jpg',
   desc:'Números reais, expressões algébricas, equações e inequações, funções, trigonometria, vetores e noções de limite e derivada.',
   notas:{arq:'matematica-basica/notas-matematica-basica.pdf',pag:89},
   caps:[["O conjunto dos números reais", 1], ["Expressões algébricas", 11], ["Equações, sistemas e inequações", 19], ["Funções", 30], ["Funções afim, quadrática e modular", 38], ["Funções exponencial e logarítmica", 47], ["Trigonometria", 55], ["Vetores", 65], ["Noções de limite e derivada", 73]],
@@ -414,7 +322,7 @@ const C={
   fontes:'A sequência dos conteúdos segue Matemática: ciência e aplicações, de Iezzi e colaboradores, com apoio de O algebrista, de Laércio Vasconcelos, na parte de álgebra, e de Fundamentos de física, de Halliday, Resnick e Walker, na introdução aos vetores. A Aula 1 tem origem nas notas do Curso de Nivelamento em Matemática Básica, escritas com os monitores Flávia Vitória, Gabriel Castro, Gênison Silva e Naara Shiva. Os exemplos, os exercícios e as figuras foram elaborados pela autora; os poucos itens mantidos próximos de um livro estão indicados com "Adaptado de".'
  },
  'geometria-analitica':{
-  nome:'Geometria Analítica',cor:'#005493',bg:'light-dark(#005493,#0a3a63)',solid:'#005493',fig:'img/ga_ffig66.svg',figcap:'Hiperboloide de uma folha (Cap. 7)',capa:'img/capa_ga.jpg',
+  nome:'Geometria Analítica',curto:'Vetores, retas, planos, cônicas e quádricas',cor:'#005493',bg:'light-dark(#005493,#0a3a63)',solid:'#005493',fig:'img/ga_ffig66.svg',figcap:'Hiperboloide de uma folha (Cap. 7)',capa:'img/capa_ga.jpg',
   desc:'Vetores, produtos entre vetores, retas, planos, distâncias, cônicas e superfícies quádricas.',
   notas:{arq:'geometria-analitica/notas-geometria-analitica.pdf',pag:136},
   caps:[['Vetores',6],['Produto entre vetores',31],['A reta',48],['O plano',68],['Distâncias',85],['Cônicas',91],['Superfícies quádricas',120]],
@@ -426,7 +334,7 @@ const C={
   fontes:'A sequência dos conteúdos segue o livro de Steinbruch e Winterle, recomendado como leitura complementar. Nas notas e nos slides, os exemplos, os exercícios e as figuras foram elaborados pela autora. A Lista 15 também é própria. As Listas 1 a 14 reúnem problemas selecionados e adaptados do livro e por isso não estão sob a licença Creative Commons.'
  },
  'calculo-2':{
-  nome:'Cálculo II',cor:'#008060',bg:'light-dark(#006b50,#073f31)',solid:'#006b50',fig:'img/c2_solido-disco.svg',figcap:'Sólido de revolução pelo método dos discos (Cap. 4)',capa:'img/capa_c2.jpg',
+  nome:'Cálculo II',curto:'Integrais e aplicações',cor:'#008060',bg:'light-dark(#006b50,#073f31)',solid:'#006b50',fig:'img/c2_solido-disco.svg',figcap:'Sólido de revolução pelo método dos discos (Cap. 4)',capa:'img/capa_c2.jpg',
   desc:'A integral definida, métodos de integração, integrais impróprias e aplicações: áreas, volumes, comprimento de arco e superfícies de revolução.',
   notas:{arq:'calculo-2/notas-calculo-2.pdf',pag:54},
   caps:[['A integral definida',1],['Métodos de integração',14],['Integrais impróprias',27],['Aplicações da integral',33]],
@@ -443,31 +351,14 @@ const SV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC={chev:'<path d="m9 6 6 6-6 6"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.6 5 4.5"/>',gavel:'<path d="M4 20h10M6 16h6M14 4l6 6M11 7l6 6M12.5 5.5l-4 4 3 3 4-4z"/><path d="m11 11-6 6"/>',hands:'<path d="M12 21C7 17 3 14 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 14 17 17 12 21z"/>',open:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const infoRow=(href,ic,t,sub,cur,attrs='')=>`<a href="${href}"${cur?' aria-current="page"':''} ${attrs}><span class="ic">${SV(IC[ic])}</span><span>${t}${sub?`<small>${sub}</small>`:''}</span><span class="cv">${SV(IC.chev)}</span></a>`;
 const SECS=[['formacao','cap','Formação','Tese, dissertação e TCC'],['orientacoes','users','Orientações','Mestrado e graduação'],['bancas','gavel','Bancas','Defesas e concursos'],['projetos','hands','Projetos','Pesquisa, extensão e ensino'],['publicacoes','open','Publicações','Artigos e capítulos'],['sobre','star','Sobre','Perfil e contato']];
-const ph=o=>`<div class="pf inner" style="--c:${o.cor||'#005493'}">
- <div class="cover sm" style="--tint:${o.cor||'#005493'}"><img src="img/banner-matematica.svg" alt="" width="1440" height="510"><div class="pills"><span class="pill">${esc(o.pill)}</span><span class="pill"><i></i>UFERSA · Caraúbas</span></div>${o.fig?`<div class="figp"><img src="${o.fig}" alt="${esc(o.figcap||'')}"></div>`:''}</div>
- <div class="ptop"><div><img class="av" src="img/foto.jpg" alt="Foto da Profa. Kelyane Barboza de Abreu" width="150" height="150"><h1 class="pname">${esc(o.t)}</h1><p class="ptag" style="color:${o.cor||'var(--link)'}">${esc(o.tag)}</p>${o.d?`<p class="pdesc">${o.d}</p>`:''}${o.chips?`<div class="tags">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.btns||''}</div>
- <div class="info">${o.info}</div></div></div>`;
+const ph=o=>`<header class="phd${o.fig?' wf':''}" style="--c:${o.cor||'var(--azul)'}"><div><p class="kick">${esc(o.tag)}</p><h1>${esc(o.t)}</h1>${o.d?`<p class="pdesc">${o.d}</p>`:''}${o.chips?`<div class="nums">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.btns||''}</div>${o.fig?`<figure class="figp"><img src="${o.fig}" alt="${esc(o.figcap||'')}"><figcaption>${esc(o.figcap||'')}</figcaption></figure>`:''}</header>`;
 const cvInfo=k=>SECS.map(([h,ic,t,sub])=>infoRow('#'+h,ic,t,sub,h===k)).join('');
 const aulaArq=a=>a[4]||('aula'+pad(a[0]));
 const aulaLbl=n=>n==='rot'?'+':n;
 
-/* cartões da página inicial */
-if(document.getElementById('courseCards'))document.getElementById('courseCards').innerHTML='<h2 class="sec" style="grid-column:1/-1">Disciplinas</h2>'+Object.entries(C).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,'pt-BR')).map(([k,c])=>`
- <article class="course" style="--c:${c.cor}">
-  <img src="${c.capa}" alt="Capa das notas de ${esc(c.nome)}" width="120">
-  <div><h2>${esc(c.nome)}</h2><p>${esc(c.desc)}</p>
-  <ul class="nums"><li><b>${c.notas.pag}</b> p. de notas</li><li><b>${c.aulas.length}</b> aulas em slides</li><li><b>${c.listas.length}</b> listas</li></ul>
-  <a class="btn" href="#${k}">Abrir a disciplina</a></div>
- </article>`).join('');
-
 const sorted=Object.entries(C).sort((a,b)=>a[1].nome.localeCompare(b[1].nome,'pt-BR'));
-const ddBtn=document.getElementById('ddBtn'),ddMenu=document.getElementById('ddMenu');
-ddMenu.innerHTML=sorted.map(([k,c])=>`<a href="#${k}" data-r="${k}" style="--c:${c.cor}">${esc(c.nome)}<small>${c.aulas.length} aulas · ${c.listas.length} listas</small></a>`).join('');
-const ddSet=o=>{ddMenu.hidden=!o;ddBtn.setAttribute('aria-expanded',o)};
-ddBtn.addEventListener('click',e=>{e.stopPropagation();ddSet(ddMenu.hidden)});
-ddMenu.addEventListener('click',()=>ddSet(false));
-document.addEventListener('click',e=>{if(!e.target.closest('.dd'))ddSet(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddMenu.hidden){ddSet(false);ddBtn.focus()}});
+document.getElementById('subDisc').innerHTML=sorted.map(([k,c])=>`<a href="#${k}" data-r="${k}" style="--c:${c.cor}">${esc(c.nome)}</a>`).join('');
+document.getElementById('dlist').innerHTML=sorted.map(([k,c])=>`<div class="drow" style="--c:${c.cor}"><a class="th" href="#${k}" aria-hidden="true" tabindex="-1"><img src="${c.fig}" alt=""></a><div><h3><a href="#${k}">${esc(c.nome)}</a></h3><p>${esc(c.curto)} · ${c.aulas.length} aulas, ${c.listas.length} listas</p></div><div class="lk"><a href="${c.notas.arq}" target="_blank" rel="noopener">Notas</a><a href="#${k}-aulas">Aulas</a><a href="#${k}-listas">Listas</a></div></div>`).join('');
 
 function course(k){
  const c=C[k];
@@ -479,9 +370,8 @@ function course(k){
  const listas=c.listas.map(l=>`<div class="row" data-q="${esc((l[1]+' lista '+l[0]+' '+l[2]).toLowerCase())}"><div class="n">${l[0]}</div><div><div class="t">${esc(l[1])}${c.propria(l[0])?'':'<span class="tag">adaptada do livro</span>'}</div><div class="s">${esc(l[2])} · respostas no final</div></div><div class="acts"><a class="chip pri" href="${k}/listas/lista${pad(l[0])}.pdf" target="_blank" rel="noopener">Lista ${l[0]} <i>PDF</i></a></div></div>`).join('');
  const caps=c.caps.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p[0])}</span>${p[1]?`<span class="pg">p. ${p[1]}</span>`:''}</li>`).join('');
  return `
- ${ph({t:c.nome,tag:'Disciplina · notas, slides e listas',pill:'Disciplinas',cor:c.cor,fig:c.fig,figcap:c.figcap,d:esc(c.desc),chips:[`${c.notas.pag} p. de notas`,`${c.aulas.length} aulas em slides`,`${c.listas.length} listas com respostas`,'Licença CC BY-NC-SA'],
-  btns:`<div class="pbtns"><a class="pri" href="${c.notas.arq}" target="_blank" rel="noopener">${SV(IC.pdf)} Notas de aula (PDF)</a><a href="#${k}-aulas" data-jump="aulas">${SV(IC.slides)} Aulas e listas</a></div>`,
-  info:infoRow(c.notas.arq,'book','Notas de aula',`PDF com ${c.notas.pag} páginas`,false,'target="_blank" rel="noopener"')+infoRow(`#${k}-aulas`,'slides','Aulas',`${c.aulas.length} aulas em slides`,false,'data-jump="aulas"')+infoRow(`#${k}-listas`,'list','Listas de exercícios',`${c.listas.length} listas com respostas`,false,'data-jump="listas"')+infoRow(`#${k}-fontes`,'info','Fontes e licença','Referências e CC BY-NC-SA',false,'data-jump="fontes"')+Object.entries(C).filter(([x])=>x!==k).map(([x,o])=>infoRow('#'+x,'arrow',o.nome,'Outra disciplina',false)).join('')})}
+ ${ph({t:c.nome,tag:'Disciplina',cor:c.cor,fig:c.fig,figcap:c.figcap,d:esc(c.desc),chips:[`<b>${c.notas.pag}</b> p. de notas`,`<b>${c.aulas.length}</b> aulas em slides`,`<b>${c.listas.length}</b> listas com respostas`,'Licença CC BY-NC-SA'],
+  btns:`<div class="pbtns"><a class="pri" href="${c.notas.arq}" target="_blank" rel="noopener">${SV(IC.pdf)} Notas de aula</a><a href="#${k}-aulas" data-jump="aulas">${SV(IC.slides)} Aulas</a><a href="#${k}-listas" data-jump="listas">${SV(IC.list)} Listas</a><a href="#${k}-fontes" data-jump="fontes">${SV(IC.info)} Fontes e licença</a></div>`})}
  <div class="pf ib" style="--c:${c.cor}">
 
  <section class="band notas" id="sec-notas"><div class="wrap">
@@ -515,24 +405,24 @@ function show(){
  let v='home';
  if(C[base]){v='course';const el=document.getElementById('view-course');if(el.dataset.k!==base){el.innerHTML=course(base);el.dataset.k=base;bind();}document.title=C[base].nome+' – Profa. Kelyane';}
  else if(CV[h]){v='cv';renderCV(h);document.title=CV[h]+' – Profa. Kelyane';}
- else if(h==='sobre'){v='sobre';document.getElementById('sobreHead').innerHTML=ph({t:'Sobre a professora',tag:'Perfil e contato',pill:'Sobre',d:'Professora Adjunta da UFERSA, campus Caraúbas, docente do PROFMAT e doutora em Matemática pela UFF.',chips:['Geometria Algébrica','Educação Matemática','PROFMAT','NEaD'],info:cvInfo('sobre')});document.title='Sobre – Profa. Kelyane';}
+ else if(h==='sobre'){v='sobre';document.getElementById('sobreHead').innerHTML=ph({t:'Sobre a professora',tag:'Perfil e contato'});document.title='Sobre – Profa. Kelyane';}
  else document.title='Profa. Kelyane Abreu';
+ if(h==='disciplinas')document.title='Disciplinas – Profa. Kelyane';
  for(const x of views)document.getElementById('view-'+x).hidden=x!==v;
  for(const a of document.querySelectorAll('#mainnav a'))a.toggleAttribute('aria-current',a.dataset.r===(v==='course'?base:h));
- ddBtn.classList.toggle('cur',v==='course');
  navSet(false);
  const m=h.match(/-(aulas|listas|notas|fontes)$/);
- if(m){const t=document.getElementById('sec-'+m[1]);if(t)t.scrollIntoView();}else window.scrollTo(0,0);
+ if(m){const t=document.getElementById('sec-'+m[1]);if(t)t.scrollIntoView();}else if(h==='disciplinas')document.getElementById('disciplinas').scrollIntoView();else window.scrollTo(0,0);
 }
-const navBtn=document.getElementById('navBtn'),nav=document.getElementById('mainnav');
-const navSet=o=>{nav.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o)};
-navBtn.addEventListener('click',()=>navSet(!nav.classList.contains('open')));
+const navBtn=document.getElementById('navBtn'),side=document.getElementById('side');
+const navSet=o=>{side.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o)};
+navBtn.addEventListener('click',()=>navSet(!side.classList.contains('open')));
 const nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const me=t=>esc(t).replace(/(ABREU, K(?:ELYANE)?\.?(?: ?B\.)?)/g,'<b>$1</b>');
 const pdfBtn=(u,txt)=>u?`<a class="chip pri" href="${esc(u)}" target="_blank" rel="noopener">${txt||'PDF'}</a>`:'';
 const doiBtn=d=>d?`<a class="chip" href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">DOI</a>`:'';
 const byYear=(arr,f)=>{const g={};for(const x of arr)(g[x.ano]??=[]).push(x);return Object.keys(g).sort((a,b)=>b-a).map(y=>`<h3 class="yr">${y}</h3>`+g[y].map(f).join('')).join('')};
-const head=(t,p,nums)=>{const k=location.hash.slice(1);return ph({t,tag:'Currículo acadêmico',pill:t,d:p,chips:nums?nums.map(([n,l])=>`<b>${n}</b> ${l}`):null,info:cvInfo(k)})+'<div class="pf ib">';};
+const head=(t,p,nums)=>ph({t,tag:'Currículo acadêmico',d:p,chips:nums?nums.map(([n,l])=>`<b>${n}</b> ${l}`):null})+'<div class="pf ib">';
 const sit=s=>`<span class="tagx${/execu|andamento/i.test(s)?' on':''}">${esc(s)}</span>`;
 function renderCV(k){
  const el=document.getElementById('view-cv');
@@ -554,7 +444,7 @@ const PG={
  projetos:()=>{const P=D.projetos;
   const card=(x,role,c)=>`<article class="pcard" style="--c:${c}"><div>${role?`<span class="tagx role">${esc(role)}</span>`:''}${sit(x.sit)}</div><div class="t">${esc(x.titulo)}</div><div class="m">${x.coord?'Coordenação: '+esc(x.coord)+' · ':''}${x.anos?esc(x.anos)+' · ':x.ano?x.ano+' · ':''}${x.tipo?esc(x.tipo)+' · ':''}${esc(x.cod||'SIGAA')}</div>${x.atividades?`<details><summary>${x.atividades.length} atividades</summary><ul>${x.atividades.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:''}</article>`;
   const grp=(t,arr,c)=>`<div class="sec"><h2>${t}</h2><div class="pcards">${arr.join('')}</div></div>`;
-  const pesq=[...P.pesquisa_coordena.map(x=>card(x,'Coordenadora','#005493')),...P.pesquisa_participa.map(x=>card(x,x.funcao||'Colaboradora','#005493'))];
+  const pesq=[...P.pesquisa_coordena.map(x=>card(x,'Coordenadora','#7a4a2a')),...P.pesquisa_participa.map(x=>card(x,x.funcao||'Colaboradora','#7a4a2a'))];
   const ext=[...P.extensao_coordena.map(x=>card(x,'Coordenadora','#008060')),...P.extensao_participa.map(x=>card(x,'Colaboradora','#008060'))];
   const ens=[...P.ensino_monitoria_coordena.map(x=>card({...x,titulo:'Monitoria – '+x.titulo,cod:'Projeto de monitoria'},'Coordenadora','#d66e00')),...P.ensino_acoes_coordena.map(x=>card(x,'Coordenadora','#d66e00'))];
   const ativos=[...P.pesquisa_coordena,...P.pesquisa_participa,...P.extensao_coordena,...P.extensao_participa,...P.ensino_monitoria_coordena].filter(x=>/execu/i.test(x.sit)).length;
@@ -593,14 +483,9 @@ const SITE='https://kelyaneabreu.github.io/';
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)};
 document.getElementById('shareBtn').addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:'Profa. Kelyane Abreu',url:SITE});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(SITE);toast('Link copiado: '+SITE)}catch(e){toast(SITE)}});
 const qrDlg=document.getElementById('qrDlg');let qrDone=false;
-document.getElementById('qrBtn').addEventListener('click',()=>{if(!qrDone&&window.QRCode){new QRCode(document.getElementById('qrbox'),{text:SITE,width:220,height:220,colorDark:'#0b2a4a',colorLight:'#ffffff'});qrDone=true}else if(!window.QRCode&&!qrDone){document.getElementById('qrbox').textContent='Não foi possível gerar o código agora.'}if(qrDlg.showModal)qrDlg.showModal();else qrDlg.setAttribute('open','')});
+document.getElementById('qrBtn').addEventListener('click',()=>{if(!qrDone&&window.QRCode){new QRCode(document.getElementById('qrbox'),{text:SITE,width:220,height:220,colorDark:'#3e2518',colorLight:'#ffffff'});qrDone=true}else if(!window.QRCode&&!qrDone){document.getElementById('qrbox').textContent='Não foi possível gerar o código agora.'}if(qrDlg.showModal)qrDlg.showModal();else qrDlg.setAttribute('open','')});
 document.getElementById('qrClose').addEventListener('click',()=>qrDlg.close());
 qrDlg.addEventListener('click',e=>{if(e.target===qrDlg)qrDlg.close()});
-const cardsEl=document.getElementById('cards'),dotsEl=document.getElementById('dots'),cl=[...cardsEl.children];
-dotsEl.innerHTML=cl.map((_,i)=>`<button type="button" aria-label="Ir para o cartão ${i+1}"></button>`).join('');
-const db=[...dotsEl.children];db.forEach((b,i)=>b.addEventListener('click',()=>cardsEl.scrollTo({left:cl[i].offsetLeft-cardsEl.offsetLeft,behavior:'smooth'})));
-const upd=()=>{const x=cardsEl.scrollLeft,w=cardsEl.scrollWidth-cardsEl.clientWidth;let k=w<=2?0:Math.round(x/(cl[1].offsetLeft-cl[0].offsetLeft));if(x>=w-2)k=cl.length-1;db.forEach((b,i)=>b.setAttribute('aria-current',i===k))};
-cardsEl.addEventListener('scroll',upd,{passive:true});const roC=new ResizeObserver(()=>{dotsEl.hidden=cardsEl.scrollWidth<=cardsEl.clientWidth+2;upd()});roC.observe(cardsEl);
 window.addEventListener('hashchange',show);
 show();
 }
