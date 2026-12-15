@@ -24,6 +24,10 @@ h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;let
 a{color:var(--link)}
 img{max-width:100%;display:block}
 [hidden]{display:none!important}
+.drow .th{text-decoration:none}.drow .th .sig{display:grid;place-items:center;width:100%;height:100%;font:700 13px Inter,sans-serif;color:var(--c);letter-spacing:.04em}
+.rtext p{font:400 18px/1.72 Spectral,Georgia,serif;text-align:justify;hyphens:auto;margin:0 0 12px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}.rgrid h3{font:600 17px Inter,sans-serif;color:var(--c);margin:0 0 6px}.rgrid ul{margin:0;padding-left:18px}.rgrid li{margin:4px 0}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pdesc,.lead,.ib .about p,.tl .ttl,.box p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .wrap{max-width:1240px;margin:0 auto}
@@ -76,7 +80,8 @@ img{max-width:100%;display:block}
  <nav id="mainnav" aria-label="Seções">
   <a href="#formacao" data-r="formacao">Formação</a>
   <div class="grp"><a href="#disciplinas" data-r="disciplinas">Disciplinas</a><div class="sub" id="subDisc"></div></div>
-  <a href="#publicacoes" data-r="publicacoes">Pesquisa e publicações</a>
+  <div class="grp"><a href="#pesquisa" data-r="pesquisa">Pesquisa</a><div class="sub"><a href="#pesquisa-mtsk" data-r="pesquisa-mtsk" style="--c:#1f6f5c">Conhecimento do professor (MTSK)</a><a href="#pesquisa-historia" data-r="pesquisa-historia" style="--c:#8a4b14">História da Matemática</a><a href="#pesquisa-variedades" data-r="pesquisa-variedades" style="--c:#3b4f8f">Variedades abelianas</a></div></div>
+  <a href="#publicacoes" data-r="publicacoes">Publicações</a>
   <a href="#orientacoes" data-r="orientacoes">Orientações</a>
   <a href="#bancas" data-r="bancas">Bancas</a>
   <a href="#projetos" data-r="projetos">Projetos</a>
@@ -121,12 +126,9 @@ dialog.qr button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;b
 </style>
 <h1 class="vh">Kelyane Barboza de Abreu</h1>
 <section class="hsec"><h2 class="ul">Apresentação</h2>
-<p class="lead2">Sou professora adjunta da UFERSA, campus Caraúbas, coordenadora do curso Interdisciplinar em Ciência e Tecnologia e docente do PROFMAT. Doutora em Matemática pela UFF, pesquiso Geometria Algébrica e atuo na formação de professores que ensinam Matemática.</p></section>
+<p class="lead2">Sou professora adjunta da UFERSA, campus Caraúbas, coordenadora do curso Interdisciplinar em Ciência e Tecnologia e docente do PROFMAT. Doutora em Matemática pela UFF, pesquiso o conhecimento especializado de professores que ensinam Matemática, a História da Matemática e do seu ensino, e a Geometria Algébrica, área da minha tese.</p></section>
 <section class="hsec" id="disciplinas"><h2 class="ul">Disciplinas</h2><div class="dlist" id="dlist"></div></section>
-<section class="hsec"><h2 class="ul">Pesquisa</h2><ul>
-<li>Geometria Algébrica: variedades abelianas e mapas de Abel-Prym.</li>
-<li>Educação Matemática: formação de professores que ensinam Matemática.</li>
-<li><a href="#publicacoes">Ver publicações</a> · <a href="#projetos">Ver projetos</a></li></ul></section>
+<section class="hsec"><h2 class="ul">Pesquisa</h2><div class="dlist" id="rlist"></div><p style="margin-top:14px"><a href="#publicacoes">Todas as publicações</a> · <a href="#projetos">Projetos</a></p></section>
 <dialog class="qr" id="qrDlg" aria-labelledby="qrT"><h2 id="qrT" style="font-size:22px">Abrir no celular</h2><p style="margin:6px 0 0;font-size:15px">Aponte a câmera para o código.</p><div id="qrbox"></div><p style="font-size:14px;margin:0 0 14px">kelyaneabreu.github.io</p><button type="button" id="qrClose">Fechar</button></dialog>
 </main>
 
@@ -444,7 +446,7 @@ function course(k){
  </div>`;
 }
 
-const CV={formacao:'Formação acadêmica',orientacoes:'Orientações',bancas:'Bancas',projetos:'Projetos',publicacoes:'Publicações'};
+const CV={formacao:'Formação acadêmica',orientacoes:'Orientações',bancas:'Bancas',projetos:'Projetos',publicacoes:'Publicações',pesquisa:'Pesquisa','pesquisa-mtsk':'Conhecimento especializado do professor (MTSK)','pesquisa-historia':'História da Matemática','pesquisa-variedades':'Variedades abelianas'};
 let D=null;const dOk=fetch('dados/curriculo.json').then(r=>r.json()).then(j=>{D=j;}).catch(()=>{});
 const views=['home','course','cv','sobre'];
 function show(){
@@ -477,7 +479,48 @@ function renderCV(k){
  if(!D){el.innerHTML='<section class="band"><div class="wrap"><p class="note">Carregando…</p></div></section>';dOk.then(()=>{if(location.hash.slice(1)===k)el.innerHTML=D?PG[k]()+'</div>':'<section class="band"><div class="wrap"><p class="note">Não foi possível carregar os dados.</p></div></section>';bindCV(k);});return;}
  el.innerHTML=PG[k]()+'</div>';bindCV(k);
 }
+
+const RS={
+ mtsk:{t:'Conhecimento especializado do professor (MTSK)',menu:'Conhecimento do professor (MTSK)',cor:'#1f6f5c',fig:'',figcap:'',sigla:'MTSK',curto:'Formação de professores que ensinam Matemática, no PROFMAT',
+  d:'Pesquisa sobre o conhecimento que o professor mobiliza ao ensinar Matemática, com o modelo MTSK, e sobre a formação continuada de professores.',
+  texto:['Investigo o conhecimento especializado do professor que ensina Matemática a partir do modelo MTSK (<i>Mathematics Teacher’s Specialised Knowledge</i>), proposto por pesquisadores da Universidade de Huelva, na Espanha. O modelo organiza esse conhecimento em dois domínios, o conhecimento matemático (MK) e o conhecimento didático do conteúdo (PCK), e coloca as crenças do professor sobre a Matemática e sobre o seu ensino e aprendizagem no centro.','No PROFMAT, uso o MTSK para planejar e analisar tarefas e oficinas de formação continuada com professores que ensinam Matemática, sobretudo nos anos iniciais do Ensino Fundamental e no âmbito do pensamento algébrico.'],
+  extra:`<div class="sec"><h2>Os subdomínios do modelo</h2><div class="rgrid"><div><h3>Conhecimento matemático (MK)</h3><ul><li><b>KoT</b> – conhecimento dos tópicos</li><li><b>KSM</b> – conhecimento da estrutura da Matemática</li><li><b>KPM</b> – conhecimento da prática matemática</li></ul></div><div><h3>Conhecimento didático do conteúdo (PCK)</h3><ul><li><b>KMT</b> – conhecimento do ensino de Matemática</li><li><b>KFLM</b> – conhecimento das características da aprendizagem de Matemática</li><li><b>KMLS</b> – conhecimento dos parâmetros de aprendizagem de Matemática</li></ul></div></div><p class="note">Referência: CARRILLO-YAÑEZ, J. et al. The mathematics teacher’s specialised knowledge (MTSK) model. <i>Research in Mathematics Education</i>, v. 20, n. 3, p. 236–253, 2018.</p></div>`,
+  pub:/conhecimento especializado|pensamento algébrico|formação continuada|formação docente/i, proj:/conhecimento especializado|formação continuada/i, ori:/conhecimento especializado|pensamento algébrico/i, apr:null},
+ historia:{t:'História da Matemática',menu:'História da Matemática',cor:'#8a4b14',fig:'img/pesq_historia.svg',figcap:'Funções nos livros didáticos, antes e durante a Matemática Moderna',curto:'Livros didáticos e o conceito de função no Brasil',
+  d:'Pesquisa sobre a história do ensino de Matemática no Brasil, com foco nos livros didáticos e no conceito de função.',
+  texto:['Estudo a história do ensino de Matemática no Brasil a partir dos livros didáticos, observando como os conceitos foram apresentados aos estudantes ao longo do tempo. O foco tem sido o conceito de função, no período anterior ao Movimento da Matemática Moderna e durante ele.','A linha começou no meu trabalho de conclusão da licenciatura, na UFPB, sob orientação do professor Eduardo Gonçalves dos Santos, com quem sigo em parceria, e continua em projetos de pesquisa e em orientações na UFERSA.'],
+  extra:'',
+  pub:/livros didáticos|Matemática Moderna|histór/i, proj:/livros didáticos|Matemática Moderna/i, ori:/histór/i, form:/Licenciatura/, apr:null},
+ variedades:{t:'Variedades abelianas',menu:'Variedades abelianas',cor:'#3b4f8f',fig:'img/pesq_variedades.svg',figcap:'Um toro complexo como quociente de ℂ por um reticulado',curto:'Geometria Algébrica: mapas de Abel-Prym e jacobianas',
+  d:'Geometria Algébrica: variedades abelianas complexas, jacobianas de curvas e mapas de Abel-Prym.',
+  texto:['Variedades abelianas complexas são toros complexos que podem ser mergulhados em um espaço projetivo. O exemplo central é a jacobiana de uma curva algébrica, que guarda boa parte da geometria da curva.','Na tese de doutorado, defendida na UFF em 2019 sob orientação da professora Juliana Coelho, estudei mapas de Abel-Prym generalizados, que levam uma curva em subvariedades abelianas da sua jacobiana associadas a componentes isotípicas. Hoje coordeno o projeto de pesquisa “Introdução a variedades abelianas” na UFERSA.'],
+  extra:`<div class="sec"><h2>Notas e minicurso</h2><div class="item"><div><div class="t">Introdução às variedades abelianas complexas</div><div class="m">Notas e minicurso na UFF (fevereiro de 2025), com Juliana Coelho · versões, programa e aulas na página da professora Juliana</div></div><div class="acts"><a class="chip pri" href="https://sites.google.com/site/julianacoelhouff/pesquisa/variedades-abelianas-complexas" target="_blank" rel="noopener">Abrir página</a></div></div></div>`,
+  pub:/Abel-Prym|Bézout/i, proj:/variedades abelianas|Seminários de Álgebra/i, ori:null, form:/Dout/, apr:/Abel-Prym|Bézout/i}
+};
+const R_pub=x=>`<div class="item"><div><div class="t">${esc(x.titulo)}</div><div class="m">${me(x.autores)} · <i>${esc(x.veiculo)}</i>${x.det?', '+esc(x.det):''} · ${x.ano}</div></div><div class="acts">${pdfBtn(x.pdf)}${doiBtn(x.doi)}</div></div>`;
+function rPage(id){const r=RS[id],P=D.publicacoes,Pj=D.projetos,O=D.orientacoes;
+ const pubs=[...P.artigos,...P.capitulos,...P.resumos].filter(x=>r.pub.test(x.titulo));
+ const aprs=r.apr?P.apresentacoes.filter(x=>r.apr.test(x.titulo)):[];
+ const projs=[...Pj.pesquisa_coordena.map(x=>[x,'Coordenadora']),...Pj.pesquisa_participa.map(x=>[x,x.funcao||'Colaboradora']),...Pj.extensao_coordena.map(x=>[x,'Coordenadora']),...Pj.extensao_participa.map(x=>[x,'Colaboradora'])].filter(([x])=>r.proj.test(x.titulo));
+ const oris=r.ori?[...O.mestrado.map(x=>[x,'Mestrado (PROFMAT)']),...O.graduacao.map(x=>[x,'Graduação'])].filter(([x])=>r.ori.test(x.titulo||'')):[];
+ const form=r.form?D.formacao.filter(f=>r.form.test(f.nivel)):[];
+ const sec=(t,h)=>h?`<div class="sec"><h2>${t}</h2>${h}</div>`:'';
+ return ph({t:r.t,tag:'Pesquisa',cor:r.cor,fig:r.fig,figcap:r.figcap,d:esc(r.d),chips:[pubs.length&&`<b>${pubs.length}</b> publicaç${pubs.length>1?'ões':'ão'}`,projs.length&&`<b>${projs.length}</b> projeto${projs.length>1?'s':''}`,oris.length&&`<b>${oris.length}</b> orientaç${oris.length>1?'ões':'ão'}`].filter(Boolean)})+`<div class="pf ib"><section class="band cv" style="--c:${r.cor}"><div class="wrap">
+ <div class="sec rtext">${r.texto.map(t=>`<p>${t}</p>`).join('')}</div>${r.extra}
+ ${sec('Formação',form.map(f=>`<div class="item"><div><div class="t">${esc(f.titulo)}</div><div class="m">${esc(f.nivel)} · ${esc(f.inst)} · orientação de ${esc(f.orientador)}${f.data?' · '+esc(f.data):''}</div></div><div class="acts">${pdfBtn(f.pdf,/Dout/.test(f.nivel)?'Tese':'TCC')}</div></div>`).join(''))}
+ ${sec('Publicações',pubs.map(R_pub).join(''))}
+ ${sec('Apresentações',aprs.map(x=>`<div class="item"><div><div class="t">${esc(x.titulo)}</div><div class="m">${x.com?'Com '+esc(x.com)+' · ':''}${esc(x.evento)} · ${x.ano}</div></div></div>`).join(''))}
+ ${sec('Projetos',projs.map(([x,f])=>`<div class="item"><div><div class="t">${esc(x.titulo)}</div><div class="m"><span class="tagx">${esc(f)}</span>${esc(x.sit||'')}${x.coord&&f!=='Coordenadora'?' · coordenação: '+esc(x.coord):''}</div></div></div>`).join(''))}
+ ${sec('Orientações',oris.map(([x,n])=>`<div class="item"><div><div class="t">${esc(x.titulo)}</div><div class="m"><b>${esc(x.aluno)}</b> · ${n} · ${x.ano}</div></div></div>`).join(''))}
+ <p class="note"><a href="#pesquisa">← Todas as linhas de pesquisa</a> · <a href="#publicacoes">Lista completa de publicações</a></p>
+ </div></section>`;}
+const rCards=()=>Object.entries(RS).map(([k,r])=>`<div class="drow" style="--c:${r.cor}"><a class="th" href="#pesquisa-${k}" aria-hidden="true" tabindex="-1">${r.fig?`<img src="${r.fig}" alt="">`:`<span class="sig">${r.sigla}</span>`}</a><div><h3><a href="#pesquisa-${k}">${esc(r.t)}</a></h3><p>${esc(r.curto)}</p></div><div class="lk"><a href="#pesquisa-${k}">Ver</a></div></div>`).join('');
+document.getElementById('rlist').innerHTML=rCards();
 const PG={
+ pesquisa:()=>head('Pesquisa','Três linhas de pesquisa: a formação de professores que ensinam Matemática, a História da Matemática e do seu ensino, e a Geometria Algébrica.').replace('Currículo acadêmico','Pesquisa')+`<section class="band cv"><div class="wrap"><div class="dlist">${rCards()}</div><p class="note"><a href="#publicacoes">Lista completa de publicações</a> · <a href="#projetos">Projetos</a></p></div></section>`,
+ 'pesquisa-mtsk':()=>rPage('mtsk'),
+ 'pesquisa-historia':()=>rPage('historia'),
+ 'pesquisa-variedades':()=>rPage('variedades'),
  formacao:()=>head('Formação acadêmica','Graduação, mestrado e doutorado em Matemática, com os trabalhos completos para download.')+`<section class="band cv"><div class="wrap"><ol class="tl">${D.formacao.map(f=>`<li><div class="per">${esc(f.periodo)}${f.data?' · defesa em '+esc(f.data):''}</div><h2>${esc(f.nivel)}</h2><div class="m">${esc(f.inst)}</div><p class="ttl">${esc(f.titulo)}</p><div class="m">Orientação: <b>${esc(f.orientador)}</b>${f.area?' · Área: '+esc(f.area):''}${f.bolsa?' · Bolsista '+esc(f.bolsa):''}</div><div class="acts">${pdfBtn(f.pdf,(/Dout/.test(f.nivel)?'Tese':/Mest/.test(f.nivel)?'Dissertação':'TCC')+` (PDF${f.paginas?', '+f.paginas+' p.':''})`)}</div></li>`).join('')}</ol></div></section>`,
  orientacoes:()=>{const o=D.orientacoes,and=(o.mestrado_andamento||[]).length+(o.graduacao_andamento||[]).length;
   const row=x=>`<div class="item num" data-q="${esc(nrm(x.aluno+' '+(x.titulo||'')+' '+x.curso))}"><div><div class="t">${esc(x.titulo||'Dissertação em andamento')}</div><div class="m"><b>${esc(x.aluno)}</b> · ${esc(x.curso)}${x.inicio?' · ingresso em '+x.inicio:''}</div></div></div>`;
