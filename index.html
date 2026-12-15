@@ -403,6 +403,8 @@ const infoRow=(href,ic,t,sub,cur,attrs='')=>`<a href="${href}"${cur?' aria-curre
 const SECS=[['formacao','cap','Formação','Tese, dissertação e TCC'],['orientacoes','users','Orientações','Mestrado e graduação'],['bancas','gavel','Bancas','Defesas e concursos'],['projetos','hands','Projetos','Pesquisa, extensão e ensino'],['publicacoes','open','Publicações','Artigos e capítulos'],['sobre','star','Sobre','Perfil e contato']];
 const ph=o=>`<header class="phd${o.fig?' wf':''}" style="--c:${o.cor||'var(--azul)'}"><div><p class="kick">${esc(o.tag)}</p><h1>${esc(o.t)}</h1>${o.d?`<p class="pdesc">${o.d}</p>`:''}${o.chips?`<div class="nums">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.btns||''}</div>${o.fig?`<figure class="figp"><img src="${o.fig}" alt="${esc(o.figcap||'')}"><figcaption>${esc(o.figcap||'')}</figcaption></figure>`:''}</header>`;
 const cvInfo=k=>SECS.map(([h,ic,t,sub])=>infoRow('#'+h,ic,t,sub,h===k)).join('');
+/* a Aula 0 (apresentação) fica só com a professora */
+for(const c of Object.values(C)){c.aulas=c.aulas.filter(a=>a[0]!==0);c.unidades=c.unidades.map(u=>[u[0],u[1].filter(n=>n!==0)]).filter(u=>u[1].length);}
 const aulaArq=a=>a[4]||('aula'+pad(a[0]));
 const aulaLbl=n=>n==='rot'?'+':n;
 
