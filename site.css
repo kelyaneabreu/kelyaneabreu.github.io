@@ -253,3 +253,4 @@ button.chip{font-family:inherit;background:var(--card);cursor:pointer}
  .side .ct{margin-top:10px;font-size:13px;line-height:1.5}
 }
 .minis{flex-wrap:nowrap}.side .mini{padding:0 10px;font-size:13.5px;white-space:nowrap}
+.filter small:empty{display:none}
