@@ -17,15 +17,18 @@ function show(){
  if(h==='disciplinas')document.getElementById('disciplinas').scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
 }
 /* página de disciplina: o conteúdo já vem no HTML; só é refeito se disciplinas.js tiver mudado depois */
+/* a seção de listas vem recolhida: abre quando alguém chega por #listas */
+const abrirListas=h=>{if(h==='#listas')document.getElementById('lists').open=true};
 function showDisciplina(){
  const el=document.getElementById('view-course'),t=document.createElement('template');
  t.innerHTML=course(PAGINA);
  if(t.innerHTML.trim()!==el.innerHTML.trim()){el.replaceChildren(t.content);const s=location.hash&&document.getElementById(location.hash.slice(1));if(s)s.scrollIntoView({behavior:'instant'});}
- marcar(PAGINA);bind();
- for(const a of el.querySelectorAll('.pbtns a[href^="#"]'))a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+ marcar(PAGINA);bind();abrirListas(location.hash);window.addEventListener('hashchange',()=>abrirListas(location.hash));
+ for(const a of el.querySelectorAll('.pbtns a[href^="#"]'))a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);abrirListas(a.hash);document.getElementById(a.hash.slice(1)).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 }
 const navBtn=document.getElementById('navBtn'),side=document.getElementById('side');
 const navSet=o=>{side.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o)};
+for(const b of document.querySelectorAll('.abre'))b.addEventListener('click',()=>{const o=b.parentElement.classList.toggle('aberto');b.setAttribute('aria-expanded',o)});
 navBtn.addEventListener('click',()=>navSet(!side.classList.contains('open')));
 const nrm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const me=t=>esc(t).replace(/(ABREU, K(?:ELYANE)?\.?(?: ?B\.)?)/g,'<b>$1</b>');
@@ -121,12 +124,14 @@ function bindCV(k){
 }
 function bind(){
  const el=document.getElementById('view-course');
+ const todas=el.querySelector('#abrirTodas');
+ todas.addEventListener('click',()=>{const o=todas.getAttribute('aria-pressed')!=='true';todas.setAttribute('aria-pressed',o);todas.textContent=o?'Fechar todas':'Abrir todas';for(const u of el.querySelectorAll('[data-unit]'))u.open=o;});
  const q=el.querySelector('#q'),qn=el.querySelector('#qn');
  q.addEventListener('input',()=>{
   const t=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let n=0;
-  for(const u of el.querySelectorAll('[data-unit]')){let vis=0;for(const r of u.querySelectorAll('.row')){const ok=!t||r.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t);r.hidden=!ok;vis+=ok;}u.hidden=!vis;n+=vis;}
+  for(const u of el.querySelectorAll('[data-unit]')){let vis=0;for(const r of u.querySelectorAll('.row')){const ok=!t||r.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t);r.hidden=!ok;vis+=ok;}u.hidden=!vis;u.open=t?vis>0:todas.getAttribute('aria-pressed')==='true';n+=vis;}
   for(const r of el.querySelectorAll('#lists .row')){const ok=!t||r.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t);r.hidden=!ok;}
-  el.querySelector('#none').hidden=n>0;qn.textContent=t?`${n} aula${n===1?'':'s'}`:'';
+  {const l=el.querySelector('#lists'),v=[...l.querySelectorAll('.row')].some(r=>!r.hidden);l.open=!!t&&v;}el.querySelector('#none').hidden=n>0;qn.textContent=t?`${n} aula${n===1?'':'s'}`:'';
  });
 }
 const SITE='https://kelyaneabreu.github.io/'+(PAGINA?PAGINA+'/':'');

@@ -93,7 +93,7 @@ const C={
 };
 const pad=n=>String(n).padStart(2,'0');
 const SV=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const IC={chev:'<path d="m9 6 6 6-6 6"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.6 5 4.5"/>',gavel:'<path d="M4 20h10M6 16h6M14 4l6 6M11 7l6 6M12.5 5.5l-4 4 3 3 4-4z"/><path d="m11 11-6 6"/>',hands:'<path d="M12 21C7 17 3 14 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 14 17 17 12 21z"/>',open:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const IC={baixo:'<path d="m6 9 6 6 6-6"/>',chev:'<path d="m9 6 6 6-6 6"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 1.6 5 4.5"/>',gavel:'<path d="M4 20h10M6 16h6M14 4l6 6M11 7l6 6M12.5 5.5l-4 4 3 3 4-4z"/><path d="m11 11-6 6"/>',hands:'<path d="M12 21C7 17 3 14 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 14 17 17 12 21z"/>',open:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',slides:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ph=o=>`<header class="phd${o.fig?' wf':''}" style="--c:${o.cor||'var(--azul)'}"><div><p class="kick">${esc(o.tag)}</p><h1>${esc(o.t)}</h1>${o.d?`<p class="pdesc">${o.d}</p>`:''}${o.chips?`<div class="nums">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.btns||''}</div>${o.fig?`<figure class="figp"><img src="${R}${o.fig}" alt="${esc(o.figcap||'')}"><figcaption>${esc(o.figcap||'')}</figcaption></figure>`:''}</header>`;
 /* a Aula 0 (apresentação) fica só com a professora */
 for(const c of Object.values(C)){c.aulas=c.aulas.filter(a=>a[0]!==0);c.unidades=c.unidades.map(u=>[u[0],u[1].filter(n=>n!==0)]).filter(u=>u[1].length);}
@@ -108,9 +108,9 @@ function course(k){
  const c=C[k];
  const byN=Object.fromEntries(c.aulas.map(a=>[a[0],a]));
  const listaDe=n=>c.listas.filter(l=>l[3].includes(n));
- const unidades=c.unidades.map(([nome,ns])=>`<div class="unit" data-unit><h3>${esc(nome)} <small>${ns.filter(n=>n!=='rot'&&n!==0).length?('Aula'+(ns.filter(n=>n!=='rot').length>1?'s ':' ')+ns.filter(n=>n!=='rot').join(', ').replace(/, (\d+)$/,' e $1')):''}</small></h3>${ns.map(n=>{const a=byN[n];
+ const unidades=c.unidades.map(([nome,ns])=>`<details class="unit" data-unit><summary><h3>${esc(nome)} <small>${ns.filter(n=>n!=='rot'&&n!==0).length?('Aula'+(ns.filter(n=>n!=='rot').length>1?'s ':' ')+ns.filter(n=>n!=='rot').join(', ').replace(/, (\d+)$/,' e $1')):''}</small></h3>${SV(IC.baixo)}</summary>${ns.map(n=>{const a=byN[n];
    const ls=listaDe(n).map(l=>`<a class="chip" href="${R}${k}/listas/lista${pad(l[0])}.pdf" target="_blank" rel="noopener">Lista ${l[0]}</a>`).join('');
-   return `<div class="row" data-q="${esc((a[1]+' '+a[2]+' aula '+a[0]).toLowerCase())}"><div class="n">${aulaLbl(a[0])}</div><div><div class="t">${esc(a[1])}</div>${a[2]?`<div class="s">${esc(a[2])}</div>`:''}</div><div class="acts"><a class="chip pri" href="${R}${k}/aulas/${aulaArq(a)}.pdf" target="_blank" rel="noopener">Slides <i>${a[3]} p.</i></a>${ls}</div></div>`}).join('')}</div>`).join('');
+   return `<div class="row" data-q="${esc((a[1]+' '+a[2]+' aula '+a[0]).toLowerCase())}"><div class="n">${aulaLbl(a[0])}</div><div><div class="t">${esc(a[1])}</div>${a[2]?`<div class="s">${esc(a[2])}</div>`:''}</div><div class="acts"><a class="chip pri" href="${R}${k}/aulas/${aulaArq(a)}.pdf" target="_blank" rel="noopener">Slides <i>${a[3]} p.</i></a>${ls}</div></div>`}).join('')}</details>`).join('');
  const listas=c.listas.map(l=>`<div class="row" data-q="${esc((l[1]+' lista '+l[0]+' '+l[2]).toLowerCase())}"><div class="n">${l[0]}</div><div><div class="t">${esc(l[1])}${c.propria(l[0])?'':'<span class="tag">adaptada do livro</span>'}</div><div class="s">${esc(l[2])} · respostas no final</div></div><div class="acts"><a class="chip pri" href="${R}${k}/listas/lista${pad(l[0])}.pdf" target="_blank" rel="noopener">Lista ${l[0]} <i>PDF</i></a></div></div>`).join('');
  const caps=c.caps.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p[0])}</span>${p[1]?`<span class="pg">p. ${p[1]}</span>`:''}</li>`).join('');
  return `
@@ -126,12 +126,12 @@ function course(k){
  </div></section>
  <section class="band alt" id="aulas"><div class="wrap">
   <h2 class="sec">Aulas</h2><p class="lead">Slides de cada aula, na ordem do curso. Ao lado de cada aula, a lista de exercícios correspondente.</p>
-  <div class="filter"><input id="q" type="search" placeholder="Buscar aula ou lista (ex.: elipse, substituição)" aria-label="Buscar aula ou lista"><small id="qn"></small></div>
+  <div class="filter"><input id="q" type="search" placeholder="Buscar aula ou lista (ex.: elipse, substituição)" aria-label="Buscar aula ou lista"><small id="qn"></small><button type="button" class="chip" id="abrirTodas" aria-pressed="false">Abrir todas</button></div>
   <div id="units">${unidades}</div><p class="empty" id="none" hidden>Nenhuma aula ou lista encontrada.</p>
  </div></section>
  <section class="band" id="listas"><div class="wrap">
   <h2 class="sec">Listas de exercícios</h2><p class="lead">Cada lista indica as aulas a que se refere e traz as respostas na última página.</p>
-  <div id="lists">${listas}</div>
+  <details class="unit" id="lists"><summary><h3>Ver as ${c.listas.length} listas</h3>${SV(IC.baixo)}</summary>${listas}</details>
  </div></section>
  <section class="band about alt" id="fontes"><div class="wrap">
   <div class="box" style="--c:${c.cor}"><h3>Fontes</h3><p>${esc(c.fontes)}</p><p style="font-size:15px">${c.ref}</p></div>
