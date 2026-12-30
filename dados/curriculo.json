@@ -330,6 +330,13 @@
   {
    "ano": 2026,
    "tipo": "Mestrado",
+   "aluno": "Renato Claudio dos Santos",
+   "titulo": "Conhecimento especializado do professor que ensina matemática no âmbito da subtração nos números naturais",
+   "inst": "PROFMAT – UFERSA"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Mestrado",
    "aluno": "Ana Cristina Oliveira Pereira",
    "titulo": "Histórias em quadrinhos com apoio da inteligência artificial: possibilidades para o ensino de Matemática no Ensino Médio",
    "inst": "PROFMAT – UEPB"
@@ -380,8 +387,22 @@
    "ano": 2021,
    "tipo": "Especialização",
    "aluno": "Cleison Ferreira dos Santos",
+   "titulo": "A utilização do GeoGebra como ferramenta para demonstrações geométricas no cálculo de volume de sólidos utilizando o Princípio de Cavalieri",
+   "inst": "Especialização em Ensino de Matemática – UNIVASF"
+  },
+  {
+   "ano": 2021,
+   "tipo": "Especialização",
+   "aluno": "Jullian da Silva Moreira",
    "titulo": "Uma proposta didática para o ensino do círculo trigonométrico a partir das tecnologias digitais",
    "inst": "Especialização em Ensino de Matemática – UNIVASF"
+  },
+  {
+   "ano": 2026,
+   "tipo": "Graduação",
+   "aluno": "Gabriel Henrique de Araujo Gurgel",
+   "titulo": "Aplicação da álgebra linear na resolução de circuitos elétricos: dos sistemas lineares à prática de exercícios",
+   "inst": "Ciência e Tecnologia – UFERSA"
   },
   {
    "ano": 2026,
@@ -414,6 +435,20 @@
   {
    "ano": 2025,
    "tipo": "Graduação",
+   "aluno": "Angela Marta da Silva",
+   "titulo": "A importância dos materiais concretos na EJA",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Pedro Henrique Trindade Gomes",
+   "titulo": "A influência dos novos perfis de alunos das licenciaturas a distância na área de exatas nas dificuldades de aprendizagem em Matemática",
+   "inst": "Matemática – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
    "aluno": "Rigna da Silva Santos",
    "titulo": "Ações de extensão desenvolvidas no âmbito da UFERSA Campus Caraúbas em um recorte de 2019 a 2024",
    "inst": "Ciência e Tecnologia – UFERSA"
@@ -423,6 +458,13 @@
    "tipo": "Graduação",
    "aluno": "Enthony Araujo de Oliveira",
    "titulo": "Aplicação da transformada Z na análise de circuitos elétricos discretos",
+   "inst": "Ciência e Tecnologia – UFERSA"
+  },
+  {
+   "ano": 2025,
+   "tipo": "Graduação",
+   "aluno": "Lucas Candeia de Sousa",
+   "titulo": "Modelando funções para consórcios financeiros",
    "inst": "Ciência e Tecnologia – UFERSA"
   },
   {
